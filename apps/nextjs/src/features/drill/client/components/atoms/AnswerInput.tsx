@@ -33,7 +33,6 @@ function AnswerInput({
       autoCapitalize="off"
       autoComplete="off"
       autoCorrect="off"
-      autoFocus
       className={cn(className, fillInFieldVariants({ state }))}
       data-slot="answer-input"
       readOnly={readOnly}
