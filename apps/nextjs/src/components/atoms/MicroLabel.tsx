@@ -2,13 +2,20 @@ import { cn } from '@/utils/mergeClass'
 
 interface MicroLabelProps {
   children: React.ReactNode
+  // brand: on a brand-coloured surface.
+  tone?: 'muted' | 'brand'
   className?: string
 }
 
-const MicroLabel = ({ children, className }: Readonly<MicroLabelProps>) => (
+const MicroLabel = ({
+  children,
+  tone = 'muted',
+  className
+}: Readonly<MicroLabelProps>) => (
   <p
     className={cn(
-      'text-muted-foreground font-mono text-[9px] font-medium tracking-widest uppercase',
+      'font-mono text-[9px] font-medium tracking-widest uppercase',
+      tone === 'muted' ? 'text-muted-foreground' : 'text-brand-foreground',
       className
     )}
     data-slot="micro-label"

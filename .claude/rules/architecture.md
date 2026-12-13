@@ -32,7 +32,7 @@ The eight features today: **drill** (the queue builder, the grader, the mastery 
 
 **Component system** (`src/components/`): Atomic-design layers for cross-feature shared UI:
 
-- `atoms/` — primitives (Button, Separator, Skeleton…); CVA for variants; root element marked `data-slot="<name>"`.
+- `atoms/` — primitives (`Button`, `Skeleton`, `MasteryBar`…) and the shared looks every feature reuses: `Panel` (the bordered card surface), `ListHeader` / `ListRow` / `ListRowLink` (tabular lists), `Title`, `Text` and `Numeric` (type), `Figure`, `Stat`, `Swatch`, `ChipLink`, `HeroCard`. CVA or a lookup table for variants; root element marked `data-slot="<name>"`.
 - `molecules/` — composites of atoms (AlertDialog, Logo…); may expose named subcomponents (e.g. `Card` + `CardHeader` + `CardContent` from one file, when a molecule needs one).
 - `organisms/` — complex interactive components combining molecules; may own local state and handlers (`Sidebar`, `ThemeToggle`).
 - `layout/` — page structure blocks (`PageTemplate`, `PageHeader`, `AppSidebar`, `BottomTabBar`, `DynamicMarker`).
@@ -43,11 +43,13 @@ Atoms never import from molecules or organisms. Molecules import atoms only. Fea
 
 **Feature components follow the same atomic layers**, inside each execution context: `features/<name>/client/components/{atoms,molecules,organisms}/` and `features/<name>/server/components/{atoms,molecules,organisms}/` (create a layer folder only when it has a component). A `.variants.ts` file sits next to its component.
 
-- `atoms/` — the smallest feature-specific pieces: one element or primitive (`PromptMarkdown`, `AnswerChip`, `RunStatus`, `BookmarkToggle`).
-- `molecules/` — a small group that works as one unit: a field, a form, a button row, a meta line (`ChoiceOptions`, `FillInField`, `DrillSetupForm`, `SummaryActions`, `BookmarkAnswer`).
+- `atoms/` — the smallest feature-specific pieces: one element or primitive, styled (`PromptMarkdown`, `ChoiceOption`, `AnswerInput`, `RunStatus`, `BookmarkToggle`).
+- `molecules/` — a small group of atoms that works as one unit: a field, a form, a button row, a meta line, one row of a list (`ChoiceOptions`, `FillInField`, `DrillSetupForm`, `RunListRow`, `MissItem`, `BookmarkAnswer`).
 - `organisms/` — a distinct section of a page: a card, panel, list, table or sheet (`DrillCard`, `RunList`, `MissReview`, `TopicMasteryPanel`).
 
 A feature component imports only from its own layer or lower ones, feature or shared: an atom never imports a molecule or organism, and a molecule never imports an organism. Server components may render client components from the same layer or lower; client components never import server ones. Layout stays in `src/components/layout/` and pages.
+
+**Only atoms style.** An atom's own markup carries the look: colour, type, borders, backgrounds, radius, shadows, focus rings, transitions. Molecules and organisms only arrange what they compose (display, flex and grid, gap, margin, padding, sizing, alignment, overflow, order, responsive visibility, `sr-only`, entrance animation), and pass only those classes to the atoms they render. When a molecule needs a look no atom has, add an atom or a variant on one; don't style inline. This covers `src/components/` and feature components; pages in `app/` still style some of their own copy.
 
 This app has no authentication — there is no `features/auth/`, no session cookie, and no middleware gating routes. If a feature needs a signed-in user, that's new design work: pick an auth provider and flow, decide where session state lives, and re-derive an authorization model before assuming a caller identity anywhere in `server/`.
 

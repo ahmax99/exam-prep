@@ -2,7 +2,7 @@
 
 import { CircleHelp } from 'lucide-react'
 
-import { Button } from '@/components/atoms'
+import { Button, Kbd } from '@/components/atoms'
 import {
   Sheet,
   SheetContent,
@@ -10,6 +10,7 @@ import {
   SheetHeader,
   SheetTitle
 } from '@/components/molecules/Sheet'
+import { MasteryGlossary } from '@/features/drill/client/components/atoms/MasteryGlossary'
 import { ShortcutsList } from '@/features/drill/client/components/molecules/ShortcutsList'
 import type { Shortcut } from '@/features/drill/lib/shortcuts'
 
@@ -39,20 +40,12 @@ function ShortcutsHelp({
           <SheetHeader>
             <SheetTitle>Keyboard shortcuts</SheetTitle>
             <SheetDescription>
-              Press <kbd className="font-mono">?</kbd> any time to open this
-              again.
+              Press <Kbd>?</Kbd> any time to open this again.
             </SheetDescription>
           </SheetHeader>
           <div className="px-4 pb-4">
             <ShortcutsList shortcuts={shortcuts} />
-            <p className="text-muted-foreground mt-4 text-sm">
-              <span className="text-foreground font-medium">Mastered</span> —
-              two correct answers in a row.{' '}
-              <span className="text-foreground font-medium">Missed</span> — your
-              last attempt on this question was wrong.{' '}
-              <span className="text-foreground font-medium">Unseen</span> — not
-              attempted yet.
-            </p>
+            <MasteryGlossary className="mt-4" />
           </div>
         </SheetContent>
       </Sheet>

@@ -5,7 +5,8 @@ import { useState } from 'react'
 
 import { ArrowRight } from 'lucide-react'
 
-import { Button } from '@/components/atoms'
+import { Button, Text } from '@/components/atoms'
+import { SessionSizeOption } from '@/features/drill/client/components/atoms/SessionSizeOption'
 import { startRun } from '@/features/drill/client/lib/startRun'
 import { sessionSizeChoices } from '@/features/drill/lib/sessionSize'
 import type { StartRunInput } from '@/features/drill/schemas/startRun.schema'
@@ -41,29 +42,24 @@ function DrillSetupForm({
   return (
     <form className="mt-8" data-slot="drill-setup-form" onSubmit={start}>
       <fieldset>
-        <legend className="text-sm font-medium">Questions this session</legend>
+        <Text as="legend" size="sm" weight="medium">
+          Questions this session
+        </Text>
         <div className="mt-3 flex flex-wrap gap-2">
           {sessionSizeChoices(available).map((choice) => (
-            <label
+            <SessionSizeOption
               key={choice}
-              className="border-outline text-muted-foreground hover:text-foreground hover:bg-muted has-checked:border-brand has-checked:bg-accent has-checked:text-accent-foreground has-focus-visible:ring-ring/50 inline-flex min-h-11 min-w-14 cursor-pointer items-center justify-center rounded-[4px] border px-4 font-mono text-[13px] font-medium transition-colors has-focus-visible:ring-[3px]"
-            >
-              <input
-                checked={size === choice}
-                className="sr-only"
-                name="session-size"
-                type="radio"
-                value={choice}
-                onChange={() => setSize(choice)}
-              />
-              {sizeLabel(choice, available)}
-            </label>
+              checked={size === choice}
+              label={sizeLabel(choice, available)}
+              value={choice}
+              onSelect={() => setSize(choice)}
+            />
           ))}
         </div>
-        <p className="text-muted-foreground mt-3 text-sm">
+        <Text className="mt-3" size="sm" tone="muted">
           Weakest first: missed, then new, then shaky. Order is shuffled every
           run.
-        </p>
+        </Text>
       </fieldset>
 
       <Button

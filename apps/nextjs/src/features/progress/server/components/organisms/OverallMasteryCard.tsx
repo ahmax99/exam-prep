@@ -1,7 +1,13 @@
-import { MasteryBar, MicroLabel } from '@/components/atoms'
+import {
+  Figure,
+  HeroCard,
+  MasteryBar,
+  MicroLabel,
+  Numeric,
+  Swatch
+} from '@/components/atoms'
 import { sumMastery } from '@/features/progress/lib/mastery'
 import type { TopicMastery } from '@/features/progress/server/api'
-import { cn } from '@/utils/mergeClass'
 
 interface OverallMasteryCardProps {
   topics: TopicMastery[]
@@ -15,27 +21,20 @@ const OverallMasteryCard = ({
   const { mastered, shaky, total } = sumMastery(topics)
 
   return (
-    <section
+    <HeroCard
       aria-label="Overall mastery"
-      className={cn(
-        'border-border bg-card flex min-h-[208px] flex-col justify-between gap-8 rounded-md px-8 py-[30px]',
-        className
-      )}
-      data-slot="overall-mastery-card"
+      as="section"
+      className={className}
+      tone="card"
     >
       <div>
         <MicroLabel>Overall mastery</MicroLabel>
-        <p className="mt-3.5 flex items-baseline gap-2">
-          <span
-            className="font-mono text-[40px] leading-none tracking-[-0.07em]"
-            data-numeric
-          >
-            {mastered}
-          </span>
-          <span className="text-muted-foreground font-mono text-[15px] tracking-[-0.05em]">
-            / {total}
-          </span>
-        </p>
+        <Figure
+          className="mt-3.5"
+          size={40}
+          suffix={`/ ${total}`}
+          value={mastered}
+        />
       </div>
 
       <div>
@@ -46,24 +45,23 @@ const OverallMasteryCard = ({
           shaky={shaky}
           total={total}
         />
-        <div className="text-muted-foreground mt-3.5 flex gap-5 font-mono text-[10px]">
+        <Numeric
+          as="div"
+          className="mt-3.5 flex gap-5"
+          size="10px"
+          tone="muted"
+        >
           <span className="flex items-center gap-[7px]">
-            <span
-              aria-hidden="true"
-              className="bg-success size-2 rounded-full"
-            />
+            <Swatch tone="success" />
             mastered {mastered}
           </span>
           <span className="flex items-center gap-[7px]">
-            <span
-              aria-hidden="true"
-              className="bg-warning size-2 rounded-full"
-            />
+            <Swatch tone="warning" />
             shaky {shaky}
           </span>
-        </div>
+        </Numeric>
       </div>
-    </section>
+    </HeroCard>
   )
 }
 

@@ -5,6 +5,8 @@ interface MasteryBarProps {
   shaky: number
   total: number
   animate?: boolean
+  // row: the lighter track used inside list rows and cards.
+  track?: 'default' | 'row'
   className?: string
 }
 
@@ -13,6 +15,7 @@ function MasteryBar({
   shaky,
   total,
   animate = false,
+  track = 'default',
   className
 }: Readonly<MasteryBarProps>) {
   const masteredPercent = total === 0 ? 0 : (mastered / total) * 100
@@ -22,7 +25,10 @@ function MasteryBar({
     <div
       aria-label={`${Math.round(masteredPercent)}% mastered`}
       className={cn(
-        'bg-secondary flex h-1.5 overflow-hidden rounded-full',
+        'flex h-1.5 overflow-hidden rounded-full',
+        track === 'default'
+          ? 'bg-secondary'
+          : 'bg-row-border dark:bg-secondary',
         className
       )}
       data-slot="mastery-bar"

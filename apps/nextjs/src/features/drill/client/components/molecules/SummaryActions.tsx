@@ -85,10 +85,7 @@ function SummaryActions({
         onClick={() => retry('all')}
       >
         Retry same set
-        <ShortcutHint
-          className={hasMisses ? 'text-muted-foreground' : undefined}
-          keyLabel="R"
-        />
+        <ShortcutHint keyLabel="R" muted={hasMisses} />
       </Button>
       {weakSpotsHref && (
         <Button
@@ -98,7 +95,7 @@ function SummaryActions({
           variant="outline"
         >
           All misses in exam {weakSpotsExamCode}
-          <ShortcutHint className="text-muted-foreground" keyLabel="W" />
+          <ShortcutHint keyLabel="W" muted />
         </Button>
       )}
     </div>

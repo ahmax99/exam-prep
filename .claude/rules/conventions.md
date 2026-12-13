@@ -30,7 +30,7 @@ Always use named exports, never default exports — except where Next.js require
 
 ## Frontend Components (nextjs)
 
-- Use CVA (`class-variance-authority`) for variant systems in atoms and organisms; co-export `<Name>Variants` alongside the component for consumers that need raw class strings.
+- Use CVA (`class-variance-authority`) for variant systems in atoms; co-export `<Name>Variants` alongside the component for consumers that need raw class strings.
 - Mark each component's root element with `data-slot="<component-name>"` (e.g. `data-slot="button"`) to enable parent styling via attribute selectors.
 - Compose subcomponents (e.g. `Card`, `CardHeader`, `CardContent`) as separate named exports from a single file — not separate files.
 - Atoms and molecules carry no `'use client'` directive by default; add it only when event handlers, hooks, or browser APIs are genuinely required.

@@ -1,6 +1,4 @@
-import Link from 'next/link'
-
-import { cn } from '@/utils/mergeClass'
+import { ChipLink, Numeric } from '@/components/atoms'
 
 interface BookmarkExamFilterOption {
   code: string
@@ -27,22 +25,17 @@ const FilterLink = ({
   count,
   selected
 }: Readonly<FilterLinkProps>) => (
-  <Link
+  <ChipLink
     aria-current={selected ? 'true' : undefined}
-    className={cn(
-      'focus-visible:ring-ring/50 inline-flex min-h-11 items-center gap-2 rounded-[4px] border px-4 text-[13px] font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none',
-      selected
-        ? 'border-brand text-accent-foreground bg-accent'
-        : 'border-outline text-muted-foreground hover:text-foreground hover:bg-muted'
-    )}
     href={href}
     scroll={false}
+    tone={selected ? 'selected' : 'idle'}
   >
     {label}
-    <span className="font-mono text-[10px] tracking-[-0.04em]" data-numeric>
+    <Numeric size="10px" tight>
       {count}
-    </span>
-  </Link>
+    </Numeric>
+  </ChipLink>
 )
 
 const BookmarkExamFilter = ({

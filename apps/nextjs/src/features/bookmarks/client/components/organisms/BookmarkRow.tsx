@@ -2,18 +2,17 @@
 
 import { useRouter } from 'next/navigation'
 
-import { Bookmark } from 'lucide-react'
 import { toast } from 'sonner'
 
+import { ListRow, Text } from '@/components/atoms'
+import { RemoveBookmarkButton } from '@/features/bookmarks/client/components/atoms/RemoveBookmarkButton'
 import { BookmarkAnswer } from '@/features/bookmarks/client/components/molecules/BookmarkAnswer'
+import { BookmarkMeta } from '@/features/bookmarks/client/components/molecules/BookmarkMeta'
 import { removeBookmark } from '@/features/bookmarks/client/lib/removeBookmark'
 import { setBookmark } from '@/features/bookmarks/client/lib/setBookmark'
 import type { BookmarkListItem } from '@/features/bookmarks/server/api'
-import { PromptMarkdown } from '@/features/drill/client/components/atoms/PromptMarkdown'
-import { QUESTION_TYPE_LABELS } from '@/features/drill/constants'
+import { PromptText } from '@/features/drill/client/components/atoms/PromptText'
 import { usePendingAction } from '@/hooks/usePendingAction'
-
-import { masteryChipVariants } from './BookmarkRow.variants'
 
 interface BookmarkRowProps {
   item: BookmarkListItem
@@ -41,47 +40,33 @@ function BookmarkRow({ item }: Readonly<BookmarkRowProps>) {
     })
 
   return (
-    <li
-      className="border-row-border flex items-start gap-5 px-6 py-5 not-first:border-t"
+    <ListRow
+      as="li"
+      className="flex items-start gap-5 px-6 py-5"
       data-slot="bookmark-row"
+      separator="not-first"
     >
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="font-mono text-[11px] tracking-[-0.04em]">
-            {item.objective}
-          </span>
-          <span className="text-muted-foreground text-sm">
-            {QUESTION_TYPE_LABELS[item.type]}
-          </span>
-          <span
-            className={masteryChipVariants({ state: item.state ?? 'unseen' })}
-          >
-            {item.state ?? 'unseen'}
-          </span>
-        </div>
-        <p className="mt-2.5 min-w-0 text-base leading-[1.55] break-words">
-          <PromptMarkdown text={item.prompt} />
-        </p>
+        <BookmarkMeta
+          objective={item.objective}
+          state={item.state}
+          type={item.type}
+        />
+        <PromptText className="mt-2.5 min-w-0 break-words" text={item.prompt} />
         <BookmarkAnswer item={item} />
         {item.note !== null && (
-          <p
-            className="text-muted-foreground mt-2 min-w-0 text-sm break-words"
+          <Text
+            className="mt-2 min-w-0 break-words"
             data-slot="bookmark-note"
+            size="sm"
+            tone="muted"
           >
             {item.note}
-          </p>
+          </Text>
         )}
       </div>
-      <button
-        aria-label="Remove bookmark"
-        className="text-brand hover:text-muted-foreground inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-[4px] transition-colors disabled:opacity-50"
-        disabled={removing.isPending}
-        type="button"
-        onClick={onRemove}
-      >
-        <Bookmark className="size-[17px] fill-current" />
-      </button>
-    </li>
+      <RemoveBookmarkButton disabled={removing.isPending} onClick={onRemove} />
+    </ListRow>
   )
 }
 

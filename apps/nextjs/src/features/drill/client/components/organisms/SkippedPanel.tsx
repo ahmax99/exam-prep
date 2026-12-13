@@ -1,8 +1,6 @@
 'use client'
 
-import { ListX } from 'lucide-react'
-
-import { Button, ShortcutHint } from '@/components/atoms'
+import { Text } from '@/components/atoms'
 import {
   Sheet,
   SheetContent,
@@ -10,7 +8,8 @@ import {
   SheetHeader,
   SheetTitle
 } from '@/components/molecules/Sheet'
-import { stripInlineMarkdown } from '@/features/drill/lib/inlineMarkdown'
+import { SkippedEntryButton } from '@/features/drill/client/components/atoms/SkippedEntryButton'
+import { SkippedTrigger } from '@/features/drill/client/components/molecules/SkippedTrigger'
 
 interface SkippedEntry {
   index: number
@@ -41,18 +40,11 @@ function SkippedPanel({
   return (
     <>
       {entries.length > 0 && (
-        <Button
-          aria-label={`Skipped questions (${entries.length})`}
-          className="gap-2 px-3.5 font-mono text-[10px]"
+        <SkippedTrigger
+          count={entries.length}
           disabled={isDisabled}
-          size="icon"
-          variant="ghost"
           onClick={() => onOpenChange(true)}
-        >
-          <ListX className="size-3.5" />
-          <span aria-hidden="true">Skipped {entries.length}</span>
-          <ShortcutHint keyLabel="L" />
-        </Button>
+        />
       )}
 
       <Sheet open={isOpen} onOpenChange={onOpenChange}>
@@ -67,31 +59,19 @@ function SkippedPanel({
 
           <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
             {entries.length === 0 ? (
-              <p className="text-muted-foreground">
-                Nothing skipped so far in this run.
-              </p>
+              <Text tone="muted">Nothing skipped so far in this run.</Text>
             ) : (
               <ol className="flex flex-col gap-1">
                 {entries.map((entry) => (
                   <li key={entry.id}>
-                    <button
-                      aria-current={
-                        entry.index === currentIndex ? 'true' : undefined
-                      }
-                      className="hover:bg-accent aria-[current]:border-brand border-border/0 flex w-full flex-col gap-1 rounded-lg border p-3 text-left"
-                      type="button"
+                    <SkippedEntryButton
+                      isCurrent={entry.index === currentIndex}
+                      objective={entry.objective}
+                      position={entry.index + 1}
+                      prompt={entry.prompt}
+                      questionCount={questionCount}
                       onClick={() => onJump(entry.index)}
-                    >
-                      <span
-                        className="text-muted-foreground font-mono text-xs"
-                        data-numeric
-                      >
-                        {entry.index + 1} / {questionCount} · {entry.objective}
-                      </span>
-                      <span className="line-clamp-2 leading-snug">
-                        {stripInlineMarkdown(entry.prompt)}
-                      </span>
-                    </button>
+                    />
                   </li>
                 ))}
               </ol>

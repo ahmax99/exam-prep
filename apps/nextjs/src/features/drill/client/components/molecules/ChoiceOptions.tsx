@@ -1,21 +1,13 @@
 'use client'
 
-import { PromptMarkdown } from '@/features/drill/client/components/atoms/PromptMarkdown'
-import type { QuestionType } from '@/lib/prisma'
-import { cn } from '@/utils/mergeClass'
-
 import {
-  choiceLetterVariants,
-  choiceOptionVariants
-} from './ChoiceOptions.variants'
-
-interface ChoiceOption {
-  letter: string
-  text: string
-}
+  ChoiceOption,
+  type ChoiceState
+} from '@/features/drill/client/components/atoms/ChoiceOption'
+import type { QuestionType } from '@/lib/prisma'
 
 interface ChoiceOptionsProps {
-  options: ChoiceOption[]
+  options: { letter: string; text: string }[]
   type: Extract<QuestionType, 'SINGLE_ANSWER' | 'MULTIPLE_ANSWER'>
   selectedLetters: string[]
   correctLetters: string[] | null
@@ -28,7 +20,7 @@ const resolveState = (params: {
   isSelected: boolean
   isAnswered: boolean
   correctLetters: Set<string> | null
-}) => {
+}): ChoiceState => {
   if (!params.isAnswered) return params.isSelected ? 'selected' : 'idle'
   if (params.correctLetters?.has(params.letter)) return 'correct'
   if (params.isSelected) return 'incorrect'
@@ -56,45 +48,23 @@ function ChoiceOptions({
     >
       {options.map(({ letter, text }) => {
         const isSelected = selectedSet.has(letter)
-        const state = resolveState({
-          letter,
-          isSelected,
-          isAnswered,
-          correctLetters: correctSet
-        })
-
         return (
-          <label key={letter} className={cn(choiceOptionVariants({ state }))}>
-            <input
-              checked={isSelected}
-              className="sr-only"
-              disabled={isAnswered}
-              name={isSingle ? 'drill-option' : undefined}
-              type={isSingle ? 'radio' : 'checkbox'}
-              onChange={() => onToggle(letter)}
-            />
-            <span className={cn(choiceLetterVariants({ state }))}>
-              {letter}
-            </span>
-            <span
-              className={cn(
-                'min-w-0 flex-1 text-base leading-[1.6]',
-                state === 'selected' && 'font-medium'
-              )}
-            >
-              <PromptMarkdown text={text} />
-            </span>
-            {state === 'correct' && (
-              <span className="text-success ml-auto shrink-0 text-[13px] font-medium">
-                Correct answer
-              </span>
-            )}
-            {state === 'incorrect' && (
-              <span className="text-destructive ml-auto shrink-0 text-[13px] font-medium">
-                Your answer
-              </span>
-            )}
-          </label>
+          <ChoiceOption
+            key={letter}
+            checked={isSelected}
+            disabled={isAnswered}
+            inputType={isSingle ? 'radio' : 'checkbox'}
+            letter={letter}
+            name={isSingle ? 'drill-option' : undefined}
+            state={resolveState({
+              letter,
+              isSelected,
+              isAnswered,
+              correctLetters: correctSet
+            })}
+            text={text}
+            onChange={() => onToggle(letter)}
+          />
         )
       })}
     </div>

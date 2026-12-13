@@ -1,10 +1,7 @@
-import Link from 'next/link'
-
-import { CategoryDot, Empty, MasteryBar } from '@/components/atoms'
-import { drillHref } from '@/features/drill/lib/drillHref'
+import { Empty, ListHeader, Panel, Title } from '@/components/atoms'
+import { TopicMasteryRow } from '@/features/catalog/server/components/molecules/TopicMasteryRow'
 import type { TopicMastery } from '@/features/progress/server/api'
 import { categoryColors } from '@/utils/categoryColor'
-import { cn } from '@/utils/mergeClass'
 
 interface TopicMasteryPanelProps {
   certSlug: string
@@ -23,7 +20,7 @@ const TopicMasteryPanel = ({
       className="mt-14"
       data-slot="topic-mastery-panel"
     >
-      <h2 className="text-xl font-semibold tracking-tight">Topics</h2>
+      <Title size="xl">Topics</Title>
 
       {topics.length === 0 ? (
         <Empty
@@ -33,48 +30,24 @@ const TopicMasteryPanel = ({
           title="No topics for this exam yet"
         />
       ) : (
-        <div className="border-border bg-card mt-3.5 overflow-hidden rounded-md border">
-          <div className="border-border bg-table-header text-muted-foreground hidden h-10 items-center gap-5 border-b px-[22px] font-mono text-[9px] font-medium tracking-widest uppercase sm:flex">
+        <Panel className="mt-3.5 overflow-hidden" radius="md">
+          <ListHeader className="hidden h-10 items-center gap-5 px-[22px] sm:flex">
             <span className="w-2" />
             <span className="flex-1">Topic</span>
             <span className="w-44">Mastery</span>
             <span className="w-[62px] text-right">Count</span>
-          </div>
+          </ListHeader>
 
           {topics.map((topic, index) => (
-            <Link
-              className={cn(
-                'hover:bg-muted focus-visible:ring-ring/50 flex min-h-14 flex-wrap items-center gap-x-5 gap-y-2.5 px-[22px] py-3 transition-colors focus-visible:ring-[3px] focus-visible:outline-none sm:flex-nowrap sm:py-0',
-                index > 0 && 'border-row-border border-t'
-              )}
-              href={drillHref(certSlug, {
-                scopeKind: 'TOPIC',
-                scopeValue: topic.topic
-              })}
+            <TopicMasteryRow
               key={topic.topic}
-            >
-              <CategoryDot
-                color={colors.get(topic.topic) ?? 'var(--category-1)'}
-              />
-              <span className="min-w-0 flex-1 truncate text-[15px]">
-                {topic.topic}
-              </span>
-              <MasteryBar
-                className="bg-row-border dark:bg-secondary order-last h-1.5 w-full sm:order-none sm:w-44"
-                mastered={topic.mastered}
-                shaky={topic.shaky}
-                total={topic.total}
-              />
-              <span
-                aria-label={`${topic.mastered} of ${topic.total} mastered`}
-                className="w-[62px] shrink-0 text-right font-mono text-[10px] tracking-[-0.04em]"
-                data-numeric
-              >
-                {topic.mastered}/{topic.total}
-              </span>
-            </Link>
+              certSlug={certSlug}
+              color={colors.get(topic.topic) ?? 'var(--category-1)'}
+              isFirst={index === 0}
+              topic={topic}
+            />
           ))}
-        </div>
+        </Panel>
       )}
     </section>
   )

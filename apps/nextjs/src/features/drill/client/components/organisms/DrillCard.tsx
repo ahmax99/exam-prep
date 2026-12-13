@@ -1,11 +1,16 @@
 'use client'
 
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 
-import { PromptMarkdown } from '@/features/drill/client/components/atoms/PromptMarkdown'
+import { Panel } from '@/components/atoms'
+import { QuestionPrompt } from '@/features/drill/client/components/atoms/QuestionPrompt'
+import {
+  TextActionButton,
+  TextActionLink
+} from '@/features/drill/client/components/atoms/TextAction'
 import { DrillActionBar } from '@/features/drill/client/components/molecules/DrillActionBar'
+import { DrillProgressCompact } from '@/features/drill/client/components/molecules/DrillProgressCompact'
 import { DrillSubmitError } from '@/features/drill/client/components/molecules/DrillSubmitError'
 import { QuestionMeta } from '@/features/drill/client/components/molecules/QuestionMeta'
 import { SelfGradePanel } from '@/features/drill/client/components/molecules/SelfGradePanel'
@@ -159,11 +164,12 @@ function DrillCard({
   )
 
   return (
-    <article
+    <Panel
       ref={containerRef}
-      className="border-border bg-card mx-auto w-full max-w-[1072px] rounded-lg border p-4 pb-24 outline-none md:p-10 md:pb-10 xl:grid xl:grid-cols-[minmax(0,1fr)_240px] xl:items-start xl:gap-12"
+      as="article"
+      className="mx-auto w-full max-w-[1072px] p-4 pb-24 md:p-10 md:pb-10 xl:grid xl:grid-cols-[minmax(0,1fr)_240px] xl:items-start xl:gap-12"
       data-slot="drill-card"
-      tabIndex={-1}
+      focusable
     >
       <div className="min-w-0">
         <h1 className="sr-only">
@@ -172,20 +178,11 @@ function DrillCard({
         </h1>
 
         <header className="mb-7 flex items-center justify-between gap-3.5 xl:justify-end">
-          <div className="flex flex-1 items-center gap-3 xl:hidden">
-            <span aria-hidden="true" className="font-mono text-[13px]">
-              {currentIndex + 1} / {questions.length}
-            </span>
-            <span
-              aria-hidden="true"
-              className="bg-row-border dark:bg-secondary h-1.5 max-w-24 flex-1 overflow-hidden rounded-full"
-            >
-              <span
-                className="bg-brand block h-full rounded-full transition-[width] duration-[320ms] ease-[var(--ease-om)]"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </span>
-          </div>
+          <DrillProgressCompact
+            percent={progressPercent}
+            position={currentIndex + 1}
+            questionCount={questions.length}
+          />
           <SkippedPanel
             currentIndex={currentIndex}
             entries={skippedEntries}
@@ -201,20 +198,10 @@ function DrillCard({
             onOpenChange={setIsHelpOpen}
           />
           {/* Exit keeps the run open to resume; End run closes it. */}
-          <button
-            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center px-2 text-sm transition-colors disabled:opacity-50"
-            disabled={finishing.isPending}
-            type="button"
-            onClick={endRun}
-          >
+          <TextActionButton disabled={finishing.isPending} onClick={endRun}>
             End run
-          </button>
-          <Link
-            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center px-2 text-sm transition-colors"
-            href={`/${certSlug}`}
-          >
-            Exit
-          </Link>
+          </TextActionButton>
+          <TextActionLink href={`/${certSlug}`}>Exit</TextActionLink>
         </header>
 
         <div className="animate-om-enter" key={question.id}>
@@ -228,9 +215,7 @@ function DrillCard({
             type={question.type}
           />
 
-          <p className="mt-[26px] mb-8 max-w-[60ch] text-[22px] leading-[1.24] font-medium tracking-[-0.025em] text-pretty md:text-[29px]">
-            <PromptMarkdown text={question.prompt} />
-          </p>
+          <QuestionPrompt text={question.prompt} />
 
           <DrillAnswerArea
             fillInValue={fillInValue}
@@ -291,12 +276,12 @@ function DrillCard({
       </div>
 
       <DrillContextRail
-        currentIndex={currentIndex}
-        progressPercent={progressPercent}
+        percent={progressPercent}
+        position={currentIndex + 1}
         questionCount={questions.length}
         shortcuts={shortcuts}
       />
-    </article>
+    </Panel>
   )
 }
 

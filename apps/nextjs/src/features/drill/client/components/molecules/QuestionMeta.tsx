@@ -2,7 +2,10 @@
 
 import type { Ref } from 'react'
 
+import { Text } from '@/components/atoms'
 import { BookmarkToggle } from '@/features/bookmarks/client/components/atoms/BookmarkToggle'
+import { MetaSeparator } from '@/features/drill/client/components/atoms/MetaSeparator'
+import { ObjectiveTag } from '@/features/drill/client/components/atoms/ObjectiveTag'
 import { QUESTION_TYPE_LABELS } from '@/features/drill/constants'
 import type { QuestionType } from '@/lib/prisma'
 
@@ -31,10 +34,6 @@ const ordinal = (value: number) => {
   }
 }
 
-const Separator = () => (
-  <span aria-hidden="true" className="bg-neutral size-[3px] rounded-full" />
-)
-
 function QuestionMeta({
   questionId,
   objective,
@@ -45,20 +44,21 @@ function QuestionMeta({
   toggleRef
 }: Readonly<QuestionMetaProps>) {
   return (
-    <div
-      className="text-muted-foreground flex items-start gap-3.5 text-sm"
+    <Text
+      as="div"
+      className="flex items-start gap-3.5"
       data-slot="question-meta"
+      size="sm"
+      tone="muted"
     >
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2.5">
-        <span className="bg-accent text-accent-foreground inline-flex h-[22px] items-center rounded-[3px] px-2 font-mono text-[10px] font-medium whitespace-nowrap">
-          {objective}
-        </span>
+        <ObjectiveTag objective={objective} />
         <span className="min-w-0 truncate">{topic}</span>
-        <Separator />
+        <MetaSeparator />
         <span className="whitespace-nowrap">{QUESTION_TYPE_LABELS[type]}</span>
         {timesSeen >= 1 && (
           <>
-            <Separator />
+            <MetaSeparator />
             <span className="whitespace-nowrap">
               {ordinal(timesSeen + 1)} time seen
             </span>
@@ -73,7 +73,7 @@ function QuestionMeta({
           ref={toggleRef}
         />
       </span>
-    </div>
+    </Text>
   )
 }
 

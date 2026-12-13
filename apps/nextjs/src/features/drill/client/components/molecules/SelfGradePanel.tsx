@@ -1,6 +1,7 @@
 'use client'
 
-import { Button, ShortcutHint } from '@/components/atoms'
+import { Button, ShortcutHint, Text, Title } from '@/components/atoms'
+import { Callout } from '@/features/drill/client/components/atoms/Callout'
 
 interface SelfGradePanelProps {
   outcome: 'had-it' | 'missed-it' | null
@@ -22,30 +23,21 @@ function SelfGradePanel({
 }: Readonly<SelfGradePanelProps>) {
   if (outcome !== null) {
     return (
-      <p
-        className="text-muted-foreground mt-6 text-sm"
-        data-slot="self-grade-panel"
-      >
+      <Text className="mt-6" size="sm" tone="muted">
         {outcomeMessages[outcome]}
-      </p>
+      </Text>
     )
   }
 
   return (
-    <div
-      className="border-input border-l-warning bg-muted animate-om-reveal mt-[26px] rounded-md border border-l-2 px-[22px] py-5"
-      data-slot="self-grade-panel"
-    >
-      <p className="text-[17px] font-semibold tracking-tight">
+    <Callout className="animate-om-reveal mt-[26px] px-[22px] py-5">
+      <Title as="p" size="md">
         Did you have it?
-      </p>
-      <p
-        className="text-prose-foreground mt-1.5 max-w-[60ch] text-sm"
-        data-slot="self-grade-stakes"
-      >
+      </Title>
+      <Text className="mt-1.5 max-w-[60ch]" size="sm" tone="prose">
         This is recorded to your mastery tracking for this question and
         can&apos;t be changed afterwards.
-      </p>
+      </Text>
       <div className="mt-[18px] flex items-center gap-3.5">
         <Button
           className="flex-1"
@@ -55,7 +47,7 @@ function SelfGradePanel({
           onClick={onMissedIt}
         >
           I missed it
-          <ShortcutHint className="text-muted-foreground" keyLabel="N" />
+          <ShortcutHint keyLabel="N" muted />
         </Button>
         <Button
           className="flex-1"
@@ -65,10 +57,10 @@ function SelfGradePanel({
           onClick={onHadIt}
         >
           I had it
-          <ShortcutHint className="text-muted-foreground" keyLabel="Y" />
+          <ShortcutHint keyLabel="Y" muted />
         </Button>
       </div>
-    </div>
+    </Callout>
   )
 }
 

@@ -1,14 +1,27 @@
 import { cn } from '@/utils/mergeClass'
 
+// Match the corner of the thing the placeholder stands in for.
+const SKELETON_RADII = {
+  sm: 'rounded-[3px]',
+  md: 'rounded-[4px]',
+  lg: 'rounded-[5px]'
+} as const
+
 interface SkeletonProps {
   tone?: 'primary' | 'secondary'
+  radius?: keyof typeof SKELETON_RADII
   className?: string
 }
 
-const Skeleton = ({ tone = 'primary', className }: Readonly<SkeletonProps>) => (
+const Skeleton = ({
+  tone = 'primary',
+  radius = 'sm',
+  className
+}: Readonly<SkeletonProps>) => (
   <span
     className={cn(
-      'block rounded-[3px]',
+      'block',
+      SKELETON_RADII[radius],
       tone === 'primary' ? 'bg-skeleton' : 'bg-skeleton-muted',
       className
     )}
