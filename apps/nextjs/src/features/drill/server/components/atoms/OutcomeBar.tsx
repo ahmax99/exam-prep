@@ -1,5 +1,6 @@
-import type { RunOutcomes } from '@/features/drill/lib/runOutcomes'
 import { cn } from '@/utils/mergeClass'
+
+import type { RunOutcomes } from '../../../lib/runOutcomes'
 
 const percentOf = (value: number, total: number) =>
   total === 0 ? 0 : (value / total) * 100

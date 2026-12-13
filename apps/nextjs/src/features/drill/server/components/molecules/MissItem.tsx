@@ -1,8 +1,9 @@
 import { ListRow, Text } from '@/components/atoms'
-import { AnswerChip } from '@/features/drill/client/components/atoms/AnswerChip'
-import { AnswerLine } from '@/features/drill/client/components/atoms/AnswerLine'
-import { ExplanationPanel } from '@/features/drill/client/components/atoms/ExplanationPanel'
-import { PromptText } from '@/features/drill/client/components/atoms/PromptText'
+
+import { AnswerChip } from '../../../client/components/atoms/AnswerChip'
+import { AnswerLine } from '../../../client/components/atoms/AnswerLine'
+import { ExplanationPanel } from '../../../client/components/atoms/ExplanationPanel'
+import { PromptText } from '../../../client/components/atoms/PromptText'
 
 interface MissDetail {
   id: string

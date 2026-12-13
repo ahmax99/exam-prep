@@ -1,7 +1,8 @@
 'use client'
 
 import { Button, ShortcutHint, Text, Title } from '@/components/atoms'
-import { Callout } from '@/features/drill/client/components/atoms/Callout'
+
+import { Callout } from '../atoms/Callout'
 
 interface SelfGradePanelProps {
   outcome: 'had-it' | 'missed-it' | null

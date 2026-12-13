@@ -1,8 +1,6 @@
 import { Panel, Title } from '@/components/atoms'
-import {
-  MissItem,
-  type MissDetail
-} from '@/features/drill/server/components/molecules/MissItem'
+
+import { MissItem, type MissDetail } from '../molecules/MissItem'
 
 interface MissReviewProps {
   misses: MissDetail[]

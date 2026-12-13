@@ -3,12 +3,13 @@
 import { useEffect, useRef } from 'react'
 
 import { MicroLabel } from '@/components/atoms'
-import { AnswerInput } from '@/features/drill/client/components/atoms/AnswerInput'
-import { CorrectAnswerReveal } from '@/features/drill/client/components/atoms/CorrectAnswerReveal'
-import { ExplanationPanel } from '@/features/drill/client/components/atoms/ExplanationPanel'
-import { VerdictMessage } from '@/features/drill/client/components/atoms/VerdictMessage'
-import type { AnswerVerdict } from '@/features/drill/schemas/answerVerdict.schema'
 import { cn } from '@/utils/mergeClass'
+
+import type { AnswerVerdict } from '../../../schemas/answerVerdict.schema'
+import { AnswerInput } from '../atoms/AnswerInput'
+import { CorrectAnswerReveal } from '../atoms/CorrectAnswerReveal'
+import { ExplanationPanel } from '../atoms/ExplanationPanel'
+import { VerdictMessage } from '../atoms/VerdictMessage'
 
 interface FillInFieldProps {
   value: string

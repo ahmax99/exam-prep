@@ -1,6 +1,7 @@
 import { Panel } from '@/components/atoms'
-import type { CertificationExam } from '@/features/catalog/server/api'
-import { ExamRow } from '@/features/catalog/server/components/molecules/ExamRow'
+
+import type { CertificationExam } from '../../api/getCertification'
+import { ExamRow } from '../molecules/ExamRow'
 
 interface ExamListProps {
   certSlug: string

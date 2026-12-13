@@ -1,7 +1,8 @@
 import { Empty, ListHeader, Panel, Title } from '@/components/atoms'
-import { TopicMasteryRow } from '@/features/catalog/server/components/molecules/TopicMasteryRow'
 import type { TopicMastery } from '@/features/progress/server/api'
 import { categoryColors } from '@/utils/categoryColor'
+
+import { TopicMasteryRow } from '../molecules/TopicMasteryRow'
 
 interface TopicMasteryPanelProps {
   certSlug: string

@@ -1,10 +1,8 @@
 import { ListRow } from '@/components/atoms'
-import {
-  runDateFormatter,
-  type HistoryRow
-} from '@/features/drill/lib/runHistory'
-import { HistoryDelta } from '@/features/drill/server/components/atoms/HistoryDelta'
-import { RunStatus } from '@/features/drill/server/components/atoms/RunStatus'
+
+import { runDateFormatter, type HistoryRow } from '../../../lib/runHistory'
+import { HistoryDelta } from '../atoms/HistoryDelta'
+import { RunStatus } from '../atoms/RunStatus'
 
 interface RunHistoryRowProps {
   row: HistoryRow

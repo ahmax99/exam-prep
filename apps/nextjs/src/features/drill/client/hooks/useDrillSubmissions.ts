@@ -2,9 +2,9 @@
 
 import { useState } from 'react'
 
-import type { AnswerVerdict } from '@/features/drill/schemas/answerVerdict.schema'
 import { usePendingAction } from '@/hooks/usePendingAction'
 
+import type { AnswerVerdict } from '../../schemas/answerVerdict.schema'
 import { selfGrade } from '../lib/selfGrade'
 import { submitAnswer } from '../lib/submitAnswer'
 

@@ -1,7 +1,8 @@
 import { Numeric, Text } from '@/components/atoms'
-import { MasteryChip } from '@/features/bookmarks/client/components/atoms/MasteryChip'
 import { QUESTION_TYPE_LABELS } from '@/features/drill/constants'
 import type { MasteryState, QuestionType } from '@/lib/prisma'
+
+import { MasteryChip } from '../atoms/MasteryChip'
 
 interface BookmarkMetaProps {
   objective: string

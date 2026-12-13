@@ -6,11 +6,12 @@ import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 
 import { Button, Text } from '@/components/atoms'
-import { SessionSizeOption } from '@/features/drill/client/components/atoms/SessionSizeOption'
-import { startRun } from '@/features/drill/client/lib/startRun'
-import { sessionSizeChoices } from '@/features/drill/lib/sessionSize'
-import type { StartRunInput } from '@/features/drill/schemas/startRun.schema'
 import { usePendingAction } from '@/hooks/usePendingAction'
+
+import { sessionSizeChoices } from '../../../lib/sessionSize'
+import type { StartRunInput } from '../../../schemas/startRun.schema'
+import { startRun } from '../../lib/startRun'
+import { SessionSizeOption } from '../atoms/SessionSizeOption'
 
 interface DrillSetupFormProps {
   scope: Pick<StartRunInput, 'scopeKind' | 'scopeValue' | 'certSlug'>

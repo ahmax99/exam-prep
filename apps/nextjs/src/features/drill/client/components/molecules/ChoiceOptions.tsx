@@ -1,10 +1,8 @@
 'use client'
 
-import {
-  ChoiceOption,
-  type ChoiceState
-} from '@/features/drill/client/components/atoms/ChoiceOption'
 import type { QuestionType } from '@/lib/prisma'
+
+import { ChoiceOption, type ChoiceState } from '../atoms/ChoiceOption'
 
 interface ChoiceOptionsProps {
   options: { letter: string; text: string }[]

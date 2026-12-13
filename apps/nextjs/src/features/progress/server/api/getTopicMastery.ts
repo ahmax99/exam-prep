@@ -1,11 +1,9 @@
 import 'server-only'
 import { inCertification } from '@/features/catalog/lib/inCertification'
-import {
-  type MasteryCounts,
-  tallyMastery
-} from '@/features/progress/lib/mastery'
 import { prisma } from '@/lib/prisma'
 import { groupBy } from '@/utils/groupBy'
+
+import { type MasteryCounts, tallyMastery } from '../../lib/mastery'
 
 export interface TopicMastery extends MasteryCounts {
   topic: string

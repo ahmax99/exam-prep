@@ -1,7 +1,8 @@
 import { CircleCheck, CircleDashed, CirclePlay } from 'lucide-react'
 
-import type { RunCompletion } from '@/features/drill/lib/runHistory'
 import { cn } from '@/utils/mergeClass'
+
+import type { RunCompletion } from '../../../lib/runHistory'
 
 interface RunStatusProps {
   completion: RunCompletion

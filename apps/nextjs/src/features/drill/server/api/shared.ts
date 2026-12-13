@@ -1,9 +1,7 @@
 import 'server-only'
-import {
-  canShuffleOptions,
-  optionShuffle
-} from '@/features/drill/lib/optionShuffle'
 import type { Prisma, QuestionType } from '@/lib/prisma'
+
+import { canShuffleOptions, optionShuffle } from '../../lib/optionShuffle'
 
 export const runHeaderSelect = {
   id: true,

@@ -1,10 +1,11 @@
 import 'server-only'
-import { grade } from '@/features/drill/lib/grade'
-import { nextMastery } from '@/features/drill/lib/mastery'
-import type { SelfGradeInput } from '@/features/drill/schemas/selfGrade.schema'
-import type { SubmitAnswerInput } from '@/features/drill/schemas/submitAnswer.schema'
 import { AppError } from '@/features/error/lib/AppError'
 import { Prisma, prisma } from '@/lib/prisma'
+
+import { grade } from '../../lib/grade'
+import { nextMastery } from '../../lib/mastery'
+import type { SelfGradeInput } from '../../schemas/selfGrade.schema'
+import type { SubmitAnswerInput } from '../../schemas/submitAnswer.schema'
 
 import { shuffleFor } from './shared'
 

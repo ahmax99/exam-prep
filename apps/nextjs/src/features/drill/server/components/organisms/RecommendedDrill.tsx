@@ -1,7 +1,8 @@
 import { Figure, HeroCard, MicroLabel, Title } from '@/components/atoms'
-import { drillHref } from '@/features/drill/lib/drillHref'
-import type { DrillRecommendation } from '@/features/drill/lib/recommendation'
-import { CtaPill } from '@/features/drill/server/components/atoms/CtaPill'
+
+import { drillHref } from '../../../lib/drillHref'
+import type { DrillRecommendation } from '../../../lib/recommendation'
+import { CtaPill } from '../atoms/CtaPill'
 
 interface RecommendedDrillProps {
   certSlug: string

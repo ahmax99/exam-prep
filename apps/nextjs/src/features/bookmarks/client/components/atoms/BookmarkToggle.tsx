@@ -5,10 +5,11 @@ import { type Ref, useState } from 'react'
 
 import { Bookmark } from 'lucide-react'
 
-import { removeBookmark } from '@/features/bookmarks/client/lib/removeBookmark'
-import { setBookmark } from '@/features/bookmarks/client/lib/setBookmark'
 import { usePendingAction } from '@/hooks/usePendingAction'
 import { cn } from '@/utils/mergeClass'
+
+import { removeBookmark } from '../../lib/removeBookmark'
+import { setBookmark } from '../../lib/setBookmark'
 
 interface BookmarkToggleProps {
   questionId: string

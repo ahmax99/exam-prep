@@ -4,7 +4,7 @@ import {
   requireScopeValue,
   scopeKindSchema,
   scopeValueSchema
-} from '@/features/drill/schemas/startRun.schema'
+} from './startRun.schema'
 
 export const drillLauncherParamsSchema = z
   .object({

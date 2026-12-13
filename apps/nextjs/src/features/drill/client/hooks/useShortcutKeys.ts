@@ -2,14 +2,14 @@
 
 import { type RefObject, useEffect, useRef } from 'react'
 
-import { isTextEntryTarget } from '@/features/drill/client/lib/isTextEntryTarget'
 import {
   activeBindings,
   type DrillShortcutActions,
   type DrillShortcutState,
   drillShortcuts,
   type KeyBinding
-} from '@/features/drill/lib/shortcuts'
+} from '../../lib/shortcuts'
+import { isTextEntryTarget } from '../lib/isTextEntryTarget'
 
 // Letters match case-insensitively; other keys by their KeyboardEvent.key.
 const keyOf = (event: KeyboardEvent) =>

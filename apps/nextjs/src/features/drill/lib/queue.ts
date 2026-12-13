@@ -1,6 +1,7 @@
 import { inCertification } from '@/features/catalog/lib/inCertification'
-import type { StartRunInput } from '@/features/drill/schemas/startRun.schema'
 import type { MasteryState, Prisma } from '@/lib/prisma'
+
+import type { StartRunInput } from '../schemas/startRun.schema'
 
 import { shuffle } from './shuffle'
 

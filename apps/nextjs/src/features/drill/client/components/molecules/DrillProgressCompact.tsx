@@ -1,5 +1,6 @@
 import { Numeric } from '@/components/atoms'
-import { ProgressBar } from '@/features/drill/client/components/atoms/ProgressBar'
+
+import { ProgressBar } from '../atoms/ProgressBar'
 
 interface DrillProgressCompactProps {
   position: number

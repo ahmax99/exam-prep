@@ -5,14 +5,15 @@ import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 
 import { ListRow, Text } from '@/components/atoms'
-import { RemoveBookmarkButton } from '@/features/bookmarks/client/components/atoms/RemoveBookmarkButton'
-import { BookmarkAnswer } from '@/features/bookmarks/client/components/molecules/BookmarkAnswer'
-import { BookmarkMeta } from '@/features/bookmarks/client/components/molecules/BookmarkMeta'
-import { removeBookmark } from '@/features/bookmarks/client/lib/removeBookmark'
-import { setBookmark } from '@/features/bookmarks/client/lib/setBookmark'
-import type { BookmarkListItem } from '@/features/bookmarks/server/api'
 import { PromptText } from '@/features/drill/client/components/atoms/PromptText'
 import { usePendingAction } from '@/hooks/usePendingAction'
+
+import type { BookmarkListItem } from '../../../server/api'
+import { removeBookmark } from '../../lib/removeBookmark'
+import { setBookmark } from '../../lib/setBookmark'
+import { RemoveBookmarkButton } from '../atoms/RemoveBookmarkButton'
+import { BookmarkAnswer } from '../molecules/BookmarkAnswer'
+import { BookmarkMeta } from '../molecules/BookmarkMeta'
 
 interface BookmarkRowProps {
   item: BookmarkListItem

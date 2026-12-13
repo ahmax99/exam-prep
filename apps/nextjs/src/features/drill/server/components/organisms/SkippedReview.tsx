@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 import { Button, Panel, Text, Title } from '@/components/atoms'
-import { SkippedQuestionLink } from '@/features/drill/server/components/atoms/SkippedQuestionLink'
+
+import { SkippedQuestionLink } from '../atoms/SkippedQuestionLink'
 
 interface SkippedDetail {
   id: string

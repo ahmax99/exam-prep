@@ -1,7 +1,8 @@
 'use client'
 
 import { Button, ShortcutHint } from '@/components/atoms'
-import { StickyActionBar } from '@/features/drill/client/components/atoms/StickyActionBar'
+
+import { StickyActionBar } from '../atoms/StickyActionBar'
 
 interface DrillActionBarProps {
   mode: 'answer' | 'next'

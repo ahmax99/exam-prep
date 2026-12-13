@@ -6,8 +6,9 @@ import {
   Numeric,
   Swatch
 } from '@/components/atoms'
-import { sumMastery } from '@/features/progress/lib/mastery'
-import type { TopicMastery } from '@/features/progress/server/api'
+
+import { sumMastery } from '../../../lib/mastery'
+import type { TopicMastery } from '../../api/getTopicMastery'
 
 interface OverallMasteryCardProps {
   topics: TopicMastery[]

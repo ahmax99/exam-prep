@@ -1,10 +1,11 @@
 'use client'
 
 import { MicroLabel } from '@/components/atoms'
-import { SideRail } from '@/features/drill/client/components/atoms/SideRail'
-import { DrillProgressDetail } from '@/features/drill/client/components/molecules/DrillProgressDetail'
-import { ShortcutsList } from '@/features/drill/client/components/molecules/ShortcutsList'
-import type { Shortcut } from '@/features/drill/lib/shortcuts'
+
+import type { Shortcut } from '../../../lib/shortcuts'
+import { SideRail } from '../atoms/SideRail'
+import { DrillProgressDetail } from '../molecules/DrillProgressDetail'
+import { ShortcutsList } from '../molecules/ShortcutsList'
 
 interface DrillContextRailProps {
   position: number

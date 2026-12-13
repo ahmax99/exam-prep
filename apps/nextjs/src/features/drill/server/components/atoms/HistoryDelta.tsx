@@ -1,5 +1,6 @@
-import type { HistoryRow } from '@/features/drill/lib/runHistory'
 import { cn } from '@/utils/mergeClass'
+
+import type { HistoryRow } from '../../../lib/runHistory'
 
 import { historyDeltaVariants } from './HistoryDelta.variants'
 

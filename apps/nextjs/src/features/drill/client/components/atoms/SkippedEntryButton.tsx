@@ -1,6 +1,6 @@
 'use client'
 
-import { stripInlineMarkdown } from '@/features/drill/lib/inlineMarkdown'
+import { stripInlineMarkdown } from '../../../lib/inlineMarkdown'
 
 interface SkippedEntryButtonProps {
   position: number

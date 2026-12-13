@@ -1,5 +1,6 @@
-import type { AnswerVerdict } from '@/features/drill/schemas/answerVerdict.schema'
 import { cn } from '@/utils/mergeClass'
+
+import type { AnswerVerdict } from '../../../schemas/answerVerdict.schema'
 
 const verdictToneClasses: Record<AnswerVerdict['verdict'], string> = {
   matched: 'text-success',

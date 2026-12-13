@@ -1,13 +1,10 @@
 import 'server-only'
 import { cache } from 'react'
 
-import {
-  type MasteryCounts,
-  sumMastery,
-  tallyMastery
-} from '@/features/progress/lib/mastery'
 import { prisma } from '@/lib/prisma'
 import { toPercent } from '@/utils/toPercent'
+
+import { type MasteryCounts, sumMastery, tallyMastery } from '../../lib/mastery'
 
 export interface ExamMastery extends MasteryCounts {
   code: string

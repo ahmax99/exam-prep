@@ -1,5 +1,6 @@
 import { Figure, MicroLabel, Numeric } from '@/components/atoms'
-import { ProgressBar } from '@/features/drill/client/components/atoms/ProgressBar'
+
+import { ProgressBar } from '../atoms/ProgressBar'
 
 interface DrillProgressDetailProps {
   position: number

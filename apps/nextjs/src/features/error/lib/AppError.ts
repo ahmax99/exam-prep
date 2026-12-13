@@ -1,7 +1,4 @@
-import {
-  ERROR_DEFINITIONS,
-  type ErrorCode
-} from '@/features/error/constants/errorDefinition'
+import { ERROR_DEFINITIONS, type ErrorCode } from '../constants/errorDefinition'
 
 export class AppError extends Error {
   readonly status: number

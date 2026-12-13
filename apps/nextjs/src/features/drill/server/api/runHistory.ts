@@ -1,7 +1,8 @@
 import 'server-only'
-import { RUN_HISTORY_LIMIT } from '@/features/drill/constants'
-import type { StartRunInput } from '@/features/drill/schemas/startRun.schema'
 import { prisma, type ScopeKind } from '@/lib/prisma'
+
+import { RUN_HISTORY_LIMIT } from '../../constants'
+import type { StartRunInput } from '../../schemas/startRun.schema'
 
 import { runHeaderSelect } from './shared'
 

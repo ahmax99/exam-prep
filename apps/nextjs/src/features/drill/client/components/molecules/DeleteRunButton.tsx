@@ -16,8 +16,9 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger
 } from '@/components/molecules'
-import { deleteRun } from '@/features/drill/client/lib/deleteRun'
 import { usePendingAction } from '@/hooks/usePendingAction'
+
+import { deleteRun } from '../../lib/deleteRun'
 
 interface DeleteRunButtonProps {
   runId: string

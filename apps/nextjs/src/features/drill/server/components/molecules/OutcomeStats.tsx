@@ -1,5 +1,6 @@
 import { Stat, StatGrid } from '@/components/atoms'
-import type { RunOutcomes } from '@/features/drill/lib/runOutcomes'
+
+import type { RunOutcomes } from '../../../lib/runOutcomes'
 
 interface OutcomeStatsProps {
   outcomes: RunOutcomes

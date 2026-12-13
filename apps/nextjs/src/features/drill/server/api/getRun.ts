@@ -1,8 +1,9 @@
 import 'server-only'
-import { orderByIds } from '@/features/drill/lib/orderByIds'
-import { restoreAnswer } from '@/features/drill/lib/restoreAnswer'
 import { AppError } from '@/features/error/lib/AppError'
 import { prisma } from '@/lib/prisma'
+
+import { orderByIds } from '../../lib/orderByIds'
+import { restoreAnswer } from '../../lib/restoreAnswer'
 
 import { attemptSelect, runHeaderSelect, shuffleFor } from './shared'
 

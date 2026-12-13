@@ -1,7 +1,8 @@
 import { ChipLink, ListRow } from '@/components/atoms'
-import type { CertificationExam } from '@/features/catalog/server/api'
-import { ExamLink } from '@/features/catalog/server/components/atoms/ExamLink'
 import { drillHref } from '@/features/drill/lib/drillHref'
+
+import type { CertificationExam } from '../../api/getCertification'
+import { ExamLink } from '../atoms/ExamLink'
 
 interface ExamRowProps {
   certSlug: string

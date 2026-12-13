@@ -1,10 +1,11 @@
-import { AnswerDisclosure } from '@/features/bookmarks/client/components/atoms/AnswerDisclosure'
-import { RevealedOption } from '@/features/bookmarks/client/components/atoms/RevealedOption'
-import type { BookmarkListItem } from '@/features/bookmarks/server/api'
 import { AnswerChip } from '@/features/drill/client/components/atoms/AnswerChip'
 import { AnswerLine } from '@/features/drill/client/components/atoms/AnswerLine'
 import { ExplanationPanel } from '@/features/drill/client/components/atoms/ExplanationPanel'
 import { PromptMarkdown } from '@/features/drill/client/components/atoms/PromptMarkdown'
+
+import type { BookmarkListItem } from '../../../server/api'
+import { AnswerDisclosure } from '../atoms/AnswerDisclosure'
+import { RevealedOption } from '../atoms/RevealedOption'
 
 interface BookmarkAnswerProps {
   item: Pick<

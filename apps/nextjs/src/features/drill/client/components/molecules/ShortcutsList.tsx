@@ -1,5 +1,5 @@
-import { ShortcutItem } from '@/features/drill/client/components/atoms/ShortcutItem'
-import type { Shortcut } from '@/features/drill/lib/shortcuts'
+import type { Shortcut } from '../../../lib/shortcuts'
+import { ShortcutItem } from '../atoms/ShortcutItem'
 
 interface ShortcutsListProps {
   shortcuts: Shortcut[]

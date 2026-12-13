@@ -1,6 +1,7 @@
-import { stripInlineMarkdown } from '@/features/drill/lib/inlineMarkdown'
-import type { AnswerVerdict } from '@/features/drill/schemas/answerVerdict.schema'
 import type { QuestionType } from '@/lib/prisma'
+
+import { stripInlineMarkdown } from '../../lib/inlineMarkdown'
+import type { AnswerVerdict } from '../../schemas/answerVerdict.schema'
 
 interface AnnouncementQuestion {
   type: QuestionType

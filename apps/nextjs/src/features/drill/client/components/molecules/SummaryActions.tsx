@@ -4,11 +4,12 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
 import { Button, ShortcutHint } from '@/components/atoms'
-import { useShortcutKeys } from '@/features/drill/client/hooks/useShortcutKeys'
-import { retryRun } from '@/features/drill/client/lib/startRun'
-import { drillHref } from '@/features/drill/lib/drillHref'
-import type { RetryRunInput } from '@/features/drill/schemas/retryRun.schema'
 import { usePendingAction } from '@/hooks/usePendingAction'
+
+import { drillHref } from '../../../lib/drillHref'
+import type { RetryRunInput } from '../../../schemas/retryRun.schema'
+import { useShortcutKeys } from '../../hooks/useShortcutKeys'
+import { retryRun } from '../../lib/startRun'
 
 interface SummaryActionsProps {
   runId: string

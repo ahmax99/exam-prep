@@ -10,9 +10,10 @@ import {
   SheetHeader,
   SheetTitle
 } from '@/components/molecules/Sheet'
-import { MasteryGlossary } from '@/features/drill/client/components/atoms/MasteryGlossary'
-import { ShortcutsList } from '@/features/drill/client/components/molecules/ShortcutsList'
-import type { Shortcut } from '@/features/drill/lib/shortcuts'
+
+import type { Shortcut } from '../../../lib/shortcuts'
+import { MasteryGlossary } from '../atoms/MasteryGlossary'
+import { ShortcutsList } from '../molecules/ShortcutsList'
 
 interface ShortcutsHelpProps {
   isOpen: boolean

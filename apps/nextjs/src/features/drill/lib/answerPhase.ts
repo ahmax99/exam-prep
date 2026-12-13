@@ -1,4 +1,4 @@
-import type { AnswerVerdict } from '@/features/drill/schemas/answerVerdict.schema'
+import type { AnswerVerdict } from '../schemas/answerVerdict.schema'
 
 export type SelfGradeOutcome = 'had-it' | 'missed-it'
 

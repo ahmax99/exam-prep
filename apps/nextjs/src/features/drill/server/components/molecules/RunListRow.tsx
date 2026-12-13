@@ -1,14 +1,12 @@
 import { ListRow, Numeric, Text } from '@/components/atoms'
-import { DeleteRunButton } from '@/features/drill/client/components/molecules/DeleteRunButton'
-import {
-  runCompletion,
-  runDateFormatter
-} from '@/features/drill/lib/runHistory'
-import { describeScope } from '@/features/drill/lib/scopeDescription'
-import type { RunHistoryEntry } from '@/features/drill/server/api'
-import { RunRowLink } from '@/features/drill/server/components/atoms/RunRowLink'
-import { RunStatus } from '@/features/drill/server/components/atoms/RunStatus'
 import { toPercent } from '@/utils/toPercent'
+
+import { DeleteRunButton } from '../../../client/components/molecules/DeleteRunButton'
+import { runCompletion, runDateFormatter } from '../../../lib/runHistory'
+import { describeScope } from '../../../lib/scopeDescription'
+import type { RunHistoryEntry } from '../../api/runHistory'
+import { RunRowLink } from '../atoms/RunRowLink'
+import { RunStatus } from '../atoms/RunStatus'
 
 interface RunListRowProps {
   certSlug: string

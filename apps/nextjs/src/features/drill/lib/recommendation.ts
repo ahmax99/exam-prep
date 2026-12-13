@@ -1,4 +1,4 @@
-import type { StartRunInput } from '@/features/drill/schemas/startRun.schema'
+import type { StartRunInput } from '../schemas/startRun.schema'
 
 type RecommendedScopeKind = Extract<
   StartRunInput['scopeKind'],

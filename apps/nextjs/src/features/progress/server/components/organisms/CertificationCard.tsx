@@ -7,9 +7,10 @@ import {
   Text
 } from '@/components/atoms'
 import type { CertificationSummary } from '@/features/catalog/server/api'
-import type { CertificationMastery } from '@/features/progress/server/api'
-import { CertificationCardFrame } from '@/features/progress/server/components/atoms/CertificationCardFrame'
-import { CertificationHeading } from '@/features/progress/server/components/molecules/CertificationHeading'
+
+import type { CertificationMastery } from '../../api/getDashboard'
+import { CertificationCardFrame } from '../atoms/CertificationCardFrame'
+import { CertificationHeading } from '../molecules/CertificationHeading'
 
 interface CertificationCardProps {
   certification: CertificationSummary

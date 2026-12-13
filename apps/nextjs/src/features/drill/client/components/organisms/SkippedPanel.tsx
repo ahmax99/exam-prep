@@ -8,8 +8,9 @@ import {
   SheetHeader,
   SheetTitle
 } from '@/components/molecules/Sheet'
-import { SkippedEntryButton } from '@/features/drill/client/components/atoms/SkippedEntryButton'
-import { SkippedTrigger } from '@/features/drill/client/components/molecules/SkippedTrigger'
+
+import { SkippedEntryButton } from '../atoms/SkippedEntryButton'
+import { SkippedTrigger } from '../molecules/SkippedTrigger'
 
 interface SkippedEntry {
   index: number

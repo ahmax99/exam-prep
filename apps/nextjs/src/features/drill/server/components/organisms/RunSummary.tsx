@@ -1,8 +1,9 @@
 import { Figure, MicroLabel, Numeric, Panel } from '@/components/atoms'
-import type { RunOutcomes } from '@/features/drill/lib/runOutcomes'
-import { Headline } from '@/features/drill/server/components/atoms/Headline'
-import { OutcomeBar } from '@/features/drill/server/components/atoms/OutcomeBar'
-import { OutcomeStats } from '@/features/drill/server/components/molecules/OutcomeStats'
+
+import type { RunOutcomes } from '../../../lib/runOutcomes'
+import { Headline } from '../atoms/Headline'
+import { OutcomeBar } from '../atoms/OutcomeBar'
+import { OutcomeStats } from '../molecules/OutcomeStats'
 
 interface RunSummaryProps {
   headline: string

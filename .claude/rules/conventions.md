@@ -34,7 +34,8 @@ Always use named exports, never default exports — except where Next.js require
 - Mark each component's root element with `data-slot="<component-name>"` (e.g. `data-slot="button"`) to enable parent styling via attribute selectors.
 - Compose subcomponents (e.g. `Card`, `CardHeader`, `CardContent`) as separate named exports from a single file — not separate files.
 - Atoms and molecules carry no `'use client'` directive by default; add it only when event handlers, hooks, or browser APIs are genuinely required.
-- Feature-specific components go in `features/<name>/client/components/<layer>/` (client) or `features/<name>/server/components/<layer>/` (server), where `<layer>` is `atoms`, `molecules` or `organisms` (see `architecture.md`); never in `src/components/`. Import them by their full path; feature layers have no `index.ts` barrels.
+- Feature-specific components go in `features/<name>/client/components/<layer>/` (client) or `features/<name>/server/components/<layer>/` (server), where `<layer>` is `atoms`, `molecules` or `organisms` (see `architecture.md`); never in `src/components/`. Feature layers have no `index.ts` barrels.
+- Inside a feature, import its own files by relative path to the module itself (`../atoms/RunStatus`, `../../api/runHistory`), never through `@/features/<same-feature>/…` or a barrel such as `server/api/index.ts`. The `@/features/...` alias and the `server/api` barrels are for imports from other features and from `app/`.
 - Server components (`features/<name>/server/components/**`) must have no `'use client'`, no React hooks, and no browser APIs.
 
 ## Rendering (nextjs)

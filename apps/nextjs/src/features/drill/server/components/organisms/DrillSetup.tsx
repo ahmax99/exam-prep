@@ -1,8 +1,9 @@
 import { MicroLabel } from '@/components/atoms'
-import { DrillSetupForm } from '@/features/drill/client/components/molecules/DrillSetupForm'
-import type { StartRunInput } from '@/features/drill/schemas/startRun.schema'
-import { Headline } from '@/features/drill/server/components/atoms/Headline'
-import { ResumeRunNotice } from '@/features/drill/server/components/molecules/ResumeRunNotice'
+
+import { DrillSetupForm } from '../../../client/components/molecules/DrillSetupForm'
+import type { StartRunInput } from '../../../schemas/startRun.schema'
+import { Headline } from '../atoms/Headline'
+import { ResumeRunNotice } from '../molecules/ResumeRunNotice'
 
 interface ResumableRun {
   id: string

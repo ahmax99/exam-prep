@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 
-import { tokenizeInlineMarkdown } from '@/features/drill/lib/inlineMarkdown'
+import { tokenizeInlineMarkdown } from '../../../lib/inlineMarkdown'
 
 interface PromptMarkdownProps {
   text: string

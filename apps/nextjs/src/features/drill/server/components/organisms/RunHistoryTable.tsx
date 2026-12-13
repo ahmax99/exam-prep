@@ -1,6 +1,7 @@
 import { ListHeader, ListHeaderCell, Numeric, Panel } from '@/components/atoms'
-import type { HistoryRow } from '@/features/drill/lib/runHistory'
-import { RunHistoryRow } from '@/features/drill/server/components/molecules/RunHistoryRow'
+
+import type { HistoryRow } from '../../../lib/runHistory'
+import { RunHistoryRow } from '../molecules/RunHistoryRow'
 
 interface RunHistoryTableProps {
   rows: HistoryRow[]

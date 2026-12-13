@@ -1,10 +1,11 @@
 import 'server-only'
 import { inCertification } from '@/features/catalog/lib/inCertification'
-import { WEAKEST_OBJECTIVES_LIMIT } from '@/features/progress/constants'
-import { tallyMastery } from '@/features/progress/lib/mastery'
 import { prisma } from '@/lib/prisma'
 import { groupBy } from '@/utils/groupBy'
 import { toPercent } from '@/utils/toPercent'
+
+import { WEAKEST_OBJECTIVES_LIMIT } from '../../constants'
+import { tallyMastery } from '../../lib/mastery'
 
 export interface WeakestObjective {
   objective: string

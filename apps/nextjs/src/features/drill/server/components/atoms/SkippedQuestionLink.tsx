@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import { PromptMarkdown } from '@/features/drill/client/components/atoms/PromptMarkdown'
+import { PromptMarkdown } from '../../../client/components/atoms/PromptMarkdown'
 
 interface SkippedQuestionLinkProps {
   href: string

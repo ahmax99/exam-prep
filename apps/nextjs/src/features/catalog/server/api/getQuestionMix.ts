@@ -1,6 +1,7 @@
 import 'server-only'
-import { inCertification } from '@/features/catalog/lib/inCertification'
 import { prisma, type QuestionType } from '@/lib/prisma'
+
+import { inCertification } from '../../lib/inCertification'
 
 export interface QuestionMix {
   fillIn: number

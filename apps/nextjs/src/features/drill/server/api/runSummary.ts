@@ -1,8 +1,9 @@
 import 'server-only'
-import { orderByIds } from '@/features/drill/lib/orderByIds'
-import { summarizeOutcomes } from '@/features/drill/lib/runOutcomes'
 import { AppError } from '@/features/error/lib/AppError'
 import { prisma } from '@/lib/prisma'
+
+import { orderByIds } from '../../lib/orderByIds'
+import { summarizeOutcomes } from '../../lib/runOutcomes'
 
 import {
   attemptSelect,

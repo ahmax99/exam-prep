@@ -4,10 +4,11 @@ import type { Ref } from 'react'
 
 import { Text } from '@/components/atoms'
 import { BookmarkToggle } from '@/features/bookmarks/client/components/atoms/BookmarkToggle'
-import { MetaSeparator } from '@/features/drill/client/components/atoms/MetaSeparator'
-import { ObjectiveTag } from '@/features/drill/client/components/atoms/ObjectiveTag'
-import { QUESTION_TYPE_LABELS } from '@/features/drill/constants'
 import type { QuestionType } from '@/lib/prisma'
+
+import { QUESTION_TYPE_LABELS } from '../../../constants'
+import { MetaSeparator } from '../atoms/MetaSeparator'
+import { ObjectiveTag } from '../atoms/ObjectiveTag'
 
 interface QuestionMetaProps {
   questionId: string

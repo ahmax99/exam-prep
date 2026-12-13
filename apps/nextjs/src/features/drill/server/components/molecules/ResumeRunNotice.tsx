@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 import { Button, Panel, Text } from '@/components/atoms'
-import { runDateFormatter } from '@/features/drill/lib/runHistory'
+
+import { runDateFormatter } from '../../../lib/runHistory'
 
 interface ResumeRunNoticeProps {
   href: string

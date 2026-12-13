@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { ALLOWED_IMAGE_EXTENSIONS } from '@/features/media/constants'
+import { ALLOWED_IMAGE_EXTENSIONS } from '../constants'
 
 export const imagePathSchema = z
   .string()

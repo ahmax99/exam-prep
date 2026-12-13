@@ -1,7 +1,8 @@
 import 'server-only'
-import { shuffle } from '@/features/drill/lib/shuffle'
 import { AppError } from '@/features/error/lib/AppError'
 import { prisma } from '@/lib/prisma'
+
+import { shuffle } from '../../lib/shuffle'
 
 const requireRun = async (id: string) => {
   const run = await prisma.drillRun.findUnique({

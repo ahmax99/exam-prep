@@ -4,9 +4,10 @@ import { ArrowRight } from 'lucide-react'
 
 import { Button, Empty, ListHeader, Panel, Title } from '@/components/atoms'
 import { drillHref } from '@/features/drill/lib/drillHref'
-import type { WeakestObjective } from '@/features/progress/server/api'
-import { ObjectiveMasteryRow } from '@/features/progress/server/components/molecules/ObjectiveMasteryRow'
 import { categoryColors } from '@/utils/categoryColor'
+
+import type { WeakestObjective } from '../../api/getWeakestObjectives'
+import { ObjectiveMasteryRow } from '../molecules/ObjectiveMasteryRow'
 
 interface WeakestObjectivesPanelProps {
   certSlug: string

@@ -1,6 +1,7 @@
 import { ListHeader, Panel } from '@/components/atoms'
-import type { RunHistoryEntry } from '@/features/drill/server/api'
-import { RunListRow } from '@/features/drill/server/components/molecules/RunListRow'
+
+import type { RunHistoryEntry } from '../../api/runHistory'
+import { RunListRow } from '../molecules/RunListRow'
 
 interface RunListProps {
   certSlug: string

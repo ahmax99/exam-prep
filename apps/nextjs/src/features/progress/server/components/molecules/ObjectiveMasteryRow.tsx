@@ -6,8 +6,9 @@ import {
   Text
 } from '@/components/atoms'
 import { drillHref } from '@/features/drill/lib/drillHref'
-import type { WeakestObjective } from '@/features/progress/server/api'
 import type { CategoryColor } from '@/utils/categoryColor'
+
+import type { WeakestObjective } from '../../api/getWeakestObjectives'
 
 interface ObjectiveMasteryRowProps {
   certSlug: string
