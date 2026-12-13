@@ -106,6 +106,22 @@ export const runDateFormatter = new Intl.DateTimeFormat('en-GB', {
   timeStyle: 'short'
 })
 
+export type RunCompletion =
+  | { kind: 'complete' }
+  | { kind: 'in-progress' }
+  | { kind: 'incomplete'; skipped: number }
+
+// Complete means every question was answered; finishing early leaves skips.
+export const runCompletion = (run: {
+  finishedAt: Date | null
+  answered: number
+  total: number
+}): RunCompletion => {
+  if (run.answered >= run.total) return { kind: 'complete' }
+  if (run.finishedAt === null) return { kind: 'in-progress' }
+  return { kind: 'incomplete', skipped: run.total - run.answered }
+}
+
 export type HistoryDelta =
   | { direction: 'up' | 'down'; points: number }
   | { direction: 'even'; points: 0 }
@@ -118,11 +134,19 @@ export interface HistoryRow {
   total: number
   percent: number
   delta: HistoryDelta
+  completion: RunCompletion
   isCurrent: boolean
 }
 
 export const toHistoryRows = (
-  runs: { id: string; startedAt: Date; score: number; total: number }[],
+  runs: {
+    id: string
+    startedAt: Date
+    finishedAt: Date | null
+    score: number
+    answered: number
+    total: number
+  }[],
   currentRunId: string
 ): HistoryRow[] =>
   runs.map((run, index) => {
@@ -144,6 +168,7 @@ export const toHistoryRows = (
       total: run.total,
       percent,
       delta,
+      completion: runCompletion(run),
       isCurrent: run.id === currentRunId
     }
   })

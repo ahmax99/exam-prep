@@ -251,6 +251,7 @@ export interface RunHistoryEntry {
   startedAt: Date
   finishedAt: Date | null
   score: number
+  answered: number
   total: number
 }
 
@@ -275,15 +276,19 @@ export const getRunHistory = async ({
   })
 
   const counts = await prisma.attempt.groupBy({
-    by: ['runId'],
-    where: { runId: { in: runs.map((run) => run.id) }, isCorrect: true },
+    by: ['runId', 'isCorrect'],
+    where: { runId: { in: runs.map((run) => run.id) } },
     _count: { _all: true }
   })
-  const scoreByRun = new Map(counts.map((row) => [row.runId, row._count._all]))
+  const countFor = (runId: string, correctOnly: boolean) =>
+    counts
+      .filter((row) => row.runId === runId && (!correctOnly || row.isCorrect))
+      .reduce((sum, row) => sum + row._count._all, 0)
 
   return runs.map(({ questionIds, ...run }) => ({
     ...run,
-    score: scoreByRun.get(run.id) ?? 0,
+    score: countFor(run.id, true),
+    answered: countFor(run.id, false),
     total: questionIds.length
   }))
 }
