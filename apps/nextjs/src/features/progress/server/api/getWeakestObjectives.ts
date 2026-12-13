@@ -12,12 +12,19 @@ export interface WeakestObjective {
   masteryPercent: number
 }
 
+// Without an exam code, ranks objectives across the whole certification.
 export const getWeakestObjectives = async (
   certSlug: string,
+  examCode?: string,
   limit: number = WEAKEST_OBJECTIVES_LIMIT
 ): Promise<WeakestObjective[]> => {
   const questions = await prisma.question.findMany({
-    where: { exam: { certification: { slug: certSlug } } },
+    where: {
+      exam: {
+        certification: { slug: certSlug },
+        ...(examCode !== undefined && { code: examCode })
+      }
+    },
     select: {
       objective: true,
       topic: true,

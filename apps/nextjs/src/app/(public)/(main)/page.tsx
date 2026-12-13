@@ -1,3 +1,5 @@
+import { redirect } from 'next/navigation'
+
 import { PageTemplate } from '@/components/layout'
 import { getCertifications } from '@/features/catalog/server/api'
 import { recommendDrill } from '@/features/drill/lib/recommendation'
@@ -22,6 +24,10 @@ export const generateMetadata = () =>
 export default async function HomePage() {
   const certifications = await getCertifications()
   const [primaryCertification] = certifications
+
+  // With one certification its page is the dashboard; two home screens overlap.
+  if (certifications.length === 1 && primaryCertification)
+    redirect(`/${primaryCertification.slug}`)
 
   if (!primaryCertification) {
     return (

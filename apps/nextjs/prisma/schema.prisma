@@ -107,6 +107,7 @@ enum ScopeKind {
   MISSED
   UNSEEN
   BOOKMARKS
+  SHAKY
 }
 
 model Attempt {

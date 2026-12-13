@@ -15,7 +15,12 @@ import type { QuestionState } from './useDrillAnswers'
 
 export type FailedSubmit =
   | { kind: 'answer'; questionId: string; response: string | string[] }
-  | { kind: 'self-grade'; questionId: string; hadIt: boolean }
+  | {
+      kind: 'self-grade'
+      questionId: string
+      hadIt: boolean
+      response: string
+    }
 
 interface UseDrillSubmissionsParams {
   runId: string
@@ -73,12 +78,16 @@ export const useDrillSubmissions = ({
     )
   }
 
-  const runSelfGrade = (questionId: string, hadIt: boolean) => {
+  const runSelfGrade = (
+    questionId: string,
+    hadIt: boolean,
+    response: string
+  ) => {
     const capturedVerdict = verdictFor(questionId)
     selfGrading.run(
       () => {
         setFailedSubmit(null)
-        return selfGrade({ runId, questionId, hadIt })
+        return selfGrade({ runId, questionId, hadIt, response })
       },
       (gradedVerdict) => {
         patchQuestionState(questionId, {
@@ -89,7 +98,7 @@ export const useDrillSubmissions = ({
             : capturedVerdict
         })
       },
-      () => setFailedSubmit({ kind: 'self-grade', questionId, hadIt })
+      () => setFailedSubmit({ kind: 'self-grade', questionId, hadIt, response })
     )
   }
 
@@ -97,7 +106,12 @@ export const useDrillSubmissions = ({
     if (!failedSubmit) return
     if (failedSubmit.kind === 'answer')
       runSubmitAnswer(failedSubmit.questionId, failedSubmit.response)
-    else runSelfGrade(failedSubmit.questionId, failedSubmit.hadIt)
+    else
+      runSelfGrade(
+        failedSubmit.questionId,
+        failedSubmit.hadIt,
+        failedSubmit.response
+      )
   }
 
   return {

@@ -8,6 +8,21 @@ interface MissDetail {
   correctLetters: string[]
   answerDisplay: string | null
   explanation: string
+  options: { letter: string; text: string }[]
+}
+
+// Letters alone mean little once options are shuffled per run, so pair them
+// with the option text.
+const withOptionText = (letters: readonly string[], miss: MissDetail) => {
+  const textByLetter = new Map(
+    miss.options.map((option) => [option.letter, option.text])
+  )
+  return letters
+    .map((letter) => {
+      const text = textByLetter.get(letter)
+      return text ? `${letter}. ${text}` : letter
+    })
+    .join('; ')
 }
 
 interface MissReviewProps {
@@ -70,11 +85,13 @@ function MissReview({ misses }: Readonly<MissReviewProps>) {
               </p>
             ) : (
               <AnswerRow label="Your answer" tone="yours">
-                {miss.response}
+                {miss.options.length > 0
+                  ? withOptionText(miss.response.split(','), miss)
+                  : miss.response}
               </AnswerRow>
             )}
             <AnswerRow label="Correct answer" tone="correct">
-              {miss.answerDisplay ?? miss.correctLetters.join(', ')}
+              {miss.answerDisplay ?? withOptionText(miss.correctLetters, miss)}
             </AnswerRow>
           </div>
           <p className="bg-muted text-prose-foreground [&_code]:bg-secondary mt-3.5 max-w-[70ch] rounded-md px-4 py-3.5 text-sm leading-[1.65]">

@@ -14,9 +14,11 @@ import { sumMastery } from '@/features/progress/lib/mastery'
 import {
   getRecentOutcomes,
   getTopicMastery,
+  getWeakestObjectives,
   RECENT_OUTCOME_DAYS
 } from '@/features/progress/server/api'
 import { OverallMasteryCard } from '@/features/progress/server/components/OverallMasteryCard'
+import { WeakestObjectivesPanel } from '@/features/progress/server/components/WeakestObjectivesPanel'
 
 export const dynamic = 'force-dynamic'
 
@@ -53,16 +55,18 @@ export default async function CertificationPage({
     )
   }
 
-  const [mix, topics, outcomes] = await Promise.all([
+  const [mix, topics, outcomes, weakestObjectives] = await Promise.all([
     getQuestionMix(cert, selectedExam.code),
     getTopicMastery(cert, selectedExam.code),
-    getRecentOutcomes(cert)
+    getRecentOutcomes(cert),
+    getWeakestObjectives(cert, selectedExam.code)
   ])
+  const examMastery = sumMastery(topics)
 
   const recommendation = recommendDrill({
     certSlug: cert,
     questionCount: selectedExam.questionCount,
-    exams: [{ code: selectedExam.code, ...sumMastery(topics) }]
+    exams: [{ code: selectedExam.code, ...examMastery }]
   })
 
   const examHeading = selectedExam.title.startsWith(`Exam ${selectedExam.code}`)
@@ -127,6 +131,12 @@ export default async function CertificationPage({
           selectedCode={selectedExam.code}
         />
       </div>
+
+      <WeakestObjectivesPanel
+        certSlug={cert}
+        hasAttempts={examMastery.attempted > 0}
+        objectives={weakestObjectives}
+      />
 
       <section aria-label="Charts" className="mt-14 grid gap-5 md:grid-cols-2">
         <RingChart

@@ -7,6 +7,7 @@ export const startRunSchema = z.object({
     'TOPIC',
     'OBJECTIVE',
     'MISSED',
+    'SHAKY',
     'UNSEEN',
     'BOOKMARKS'
   ]),

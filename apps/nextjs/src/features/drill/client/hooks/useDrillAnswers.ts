@@ -25,10 +25,12 @@ const EMPTY_QUESTION_STATE: QuestionState = {
   selfGradeOutcome: null
 }
 
-export const useDrillAnswers = (answeredQuestionIds: string[]) => {
-  const [stateById, setStateById] = useState<Record<string, QuestionState>>({})
-
-  const answeredBeforeMount = new Set(answeredQuestionIds)
+// `initialAnswers` holds what was answered in this run before the page loaded.
+export const useDrillAnswers = (
+  initialAnswers: Record<string, QuestionState>
+) => {
+  const [stateById, setStateById] =
+    useState<Record<string, QuestionState>>(initialAnswers)
 
   const patchQuestionState = (
     questionId: string,
@@ -49,12 +51,9 @@ export const useDrillAnswers = (answeredQuestionIds: string[]) => {
     answerPhase(stateFor(questionId))
 
   const isRevealed = (questionId: string | undefined) =>
-    questionId !== undefined &&
-    (stateById[questionId]?.verdict != null ||
-      answeredBeforeMount.has(questionId))
+    questionId !== undefined && stateById[questionId]?.verdict != null
 
-  const isRecorded = (questionId: string) =>
-    answeredBeforeMount.has(questionId) || phaseFor(questionId) === 'recorded'
+  const isRecorded = (questionId: string) => phaseFor(questionId) === 'recorded'
 
   const verdictFor = (questionId: string) =>
     stateById[questionId]?.verdict ?? null

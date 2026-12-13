@@ -8,17 +8,23 @@ interface SelfGradeParams {
   runId: string
   questionId: string
   hadIt: boolean
+  response: string
 }
 
 const selfGradeResultSchema = z.object({
   verdict: z.enum(['matched', 'wrong'])
 })
 
-export const selfGrade = ({ runId, questionId, hadIt }: SelfGradeParams) =>
+export const selfGrade = ({
+  runId,
+  questionId,
+  hadIt,
+  response
+}: SelfGradeParams) =>
   catchAsyncError(
     ky
       .post(`/api/drill/runs/${runId}/self-grade`, {
-        json: { questionId, hadIt }
+        json: { questionId, hadIt, response: response || undefined }
       })
       .json<unknown>()
   )

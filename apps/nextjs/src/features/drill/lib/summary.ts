@@ -54,6 +54,8 @@ const SCOPE_DESCRIPTIONS: Record<
   OBJECTIVE: (scopeValue) => `in objective ${scopeValue}`,
   MISSED: (scopeValue, certSlug) =>
     `from your weak spots${examSuffix(scopeValue, certSlug)}`,
+  SHAKY: (scopeValue, certSlug) =>
+    `you've got right only once${examSuffix(scopeValue, certSlug)}`,
   UNSEEN: (scopeValue, certSlug) =>
     `that were new to you${examSuffix(scopeValue, certSlug)}`,
   BOOKMARKS: (scopeValue) =>
@@ -68,7 +70,7 @@ export const describeScope = (
   certSlug: string
 ): string => SCOPE_DESCRIPTIONS[scopeKind](scopeValue, certSlug)
 
-// "Drill weak spots" stays inside one exam: the one this run missed most in.
+// "All misses in exam X" stays inside one exam: the one this run missed most in.
 export const weakSpotsExamCode = (
   misses: { exam: { code: string } }[]
 ): string | null => {

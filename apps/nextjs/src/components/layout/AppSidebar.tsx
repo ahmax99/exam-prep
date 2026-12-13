@@ -27,7 +27,15 @@ interface AppSidebarPracticeItem {
   label: string
   count: number | null
   href: string
-  tone?: 'destructive'
+  tone?: 'destructive' | 'warning'
+}
+
+const BADGE_TONES: Record<
+  NonNullable<AppSidebarPracticeItem['tone']>,
+  string
+> = {
+  destructive: 'text-destructive',
+  warning: 'text-warning'
 }
 
 interface AppSidebarProps {
@@ -99,9 +107,7 @@ function AppSidebar({
                     </SidebarMenuButton>
                     {item.count !== null && (
                       <SidebarMenuBadge
-                        className={
-                          item.tone === 'destructive' ? 'text-destructive' : ''
-                        }
+                        className={item.tone ? BADGE_TONES[item.tone] : ''}
                       >
                         {item.count}
                       </SidebarMenuBadge>

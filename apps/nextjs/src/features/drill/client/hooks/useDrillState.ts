@@ -4,7 +4,7 @@ import { selectableLetters } from '@/features/drill/lib/answerInput'
 import { isSelfGrading as toIsSelfGrading } from '@/features/drill/lib/answerPhase'
 import { selectSkippedIndexes } from '@/features/drill/lib/skipped'
 
-import { useDrillAnswers } from './useDrillAnswers'
+import { type QuestionState, useDrillAnswers } from './useDrillAnswers'
 import { useDrillCursor } from './useDrillCursor'
 import { useDrillSubmissions } from './useDrillSubmissions'
 
@@ -20,7 +20,7 @@ interface UseDrillStateParams<Question extends DrillStateQuestion> {
   questions: Question[]
   startIndex: number
   frontier: number
-  answeredQuestionIds: string[]
+  initialAnswers: Record<string, QuestionState>
   onFinish: () => void
 }
 
@@ -29,10 +29,10 @@ export const useDrillState = <Question extends DrillStateQuestion>({
   questions,
   startIndex,
   frontier,
-  answeredQuestionIds,
+  initialAnswers,
   onFinish
 }: UseDrillStateParams<Question>) => {
-  const answers = useDrillAnswers(answeredQuestionIds)
+  const answers = useDrillAnswers(initialAnswers)
   const cursor = useDrillCursor({
     startIndex,
     frontier,
@@ -76,7 +76,6 @@ export const useDrillState = <Question extends DrillStateQuestion>({
     question,
     questionState,
     isAnswered,
-    isAnsweredWithoutDetail: isAnswered && questionState.verdict === null,
     isBlocked: phase === 'awaiting-self-grade',
     isSelfGrading: toIsSelfGrading(questionState),
     canGoPrevious: currentIndex > 0 && phase !== 'awaiting-self-grade',
