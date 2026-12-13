@@ -1,10 +1,16 @@
 import Link from 'next/link'
 
 import { DeleteRunButton } from '@/features/drill/client/components/DeleteRunButton'
-import { describeScope, runDateFormatter } from '@/features/drill/lib/summary'
+import {
+  describeScope,
+  runCompletion,
+  runDateFormatter
+} from '@/features/drill/lib/summary'
 import type { RunHistoryEntry } from '@/features/drill/server/api'
 import { cn } from '@/utils/mergeClass'
 import { toPercent } from '@/utils/toPercent'
+
+import { RunStatus } from './RunStatus'
 
 interface RunListProps {
   certSlug: string
@@ -18,18 +24,20 @@ function RunList({ certSlug, runs }: Readonly<RunListProps>) {
       data-slot="run-list"
     >
       <div className="w-full overflow-x-auto">
-        <div className="min-w-[560px]">
+        <div className="min-w-[680px]">
           <div className="bg-table-header text-muted-foreground border-border flex h-[38px] items-center border-b pr-3 pl-6 font-mono text-[9px] font-medium tracking-widest uppercase">
             <span className="w-[190px]">Started</span>
             <span className="flex-1">Scope</span>
             <span className="w-[100px]">Score</span>
             <span className="w-16 text-right">%</span>
+            <span className="w-[130px] pl-6">Status</span>
             <span className="w-11" />
           </div>
 
           {runs.map((run, index) => {
             const formatted = runDateFormatter.format(run.startedAt)
-            const isOpen = run.finishedAt === null
+            const completion = runCompletion(run)
+            const isOpen = completion.kind === 'in-progress'
 
             return (
               <div
@@ -72,14 +80,15 @@ function RunList({ certSlug, runs }: Readonly<RunListProps>) {
                     {run.score} / {run.total}
                   </span>
                   <span
-                    className={cn(
-                      'w-16 text-right font-mono text-[11px] tracking-[-0.04em]',
-                      isOpen && 'text-brand'
-                    )}
+                    className="w-16 text-right font-mono text-[11px] tracking-[-0.04em]"
                     data-numeric={isOpen ? undefined : true}
                   >
-                    {isOpen ? 'resume' : `${toPercent(run.score, run.total)}%`}
+                    {isOpen ? '—' : `${toPercent(run.score, run.total)}%`}
                   </span>
+                  <RunStatus
+                    className="w-[130px] pl-6"
+                    completion={completion}
+                  />
                 </Link>
                 <DeleteRunButton runId={run.id} runLabel={formatted} />
               </div>

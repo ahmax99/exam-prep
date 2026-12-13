@@ -2,6 +2,7 @@ import { runDateFormatter, type HistoryRow } from '@/features/drill/lib/summary'
 import { cn } from '@/utils/mergeClass'
 
 import { historyDeltaVariants } from './RunHistoryTable.variants'
+import { RunStatus } from './RunStatus'
 
 interface RunHistoryTableProps {
   rows: HistoryRow[]
@@ -22,12 +23,13 @@ function RunHistoryTable({ rows }: Readonly<RunHistoryTableProps>) {
       data-slot="run-history-table"
     >
       <div className="w-full overflow-x-auto">
-        <table className="w-full min-w-[520px] text-left">
+        <table className="w-full min-w-[640px] text-left">
           <thead>
             <tr className="bg-table-header text-muted-foreground border-border border-b font-mono text-[9px] font-medium tracking-widest uppercase">
               <th className="h-[38px] pl-[22px] font-medium">Started</th>
               <th className="h-[38px] w-[110px] font-medium">Score</th>
               <th className="h-[38px] w-[70px] font-medium">%</th>
+              <th className="h-[38px] w-[130px] font-medium">Status</th>
               <th className="h-[38px] w-[110px] pr-[22px] text-right font-medium">
                 Change
               </th>
@@ -53,6 +55,9 @@ function RunHistoryTable({ rows }: Readonly<RunHistoryTableProps>) {
                   {row.score} / {row.total}
                 </td>
                 <td className="h-[46px]">{row.percent}%</td>
+                <td className="h-[46px]">
+                  <RunStatus completion={row.completion} />
+                </td>
                 <td
                   aria-label={
                     row.delta === null ? 'no previous run' : undefined
