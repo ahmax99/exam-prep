@@ -5,14 +5,15 @@ import { useRouter } from 'next/navigation'
 import { Bookmark } from 'lucide-react'
 import { toast } from 'sonner'
 
-import { BookmarkAnswer } from '@/features/bookmarks/client/components/BookmarkAnswer'
-import { masteryChipVariants } from '@/features/bookmarks/client/components/BookmarkRow.variants'
+import { BookmarkAnswer } from '@/features/bookmarks/client/components/molecules/BookmarkAnswer'
 import { removeBookmark } from '@/features/bookmarks/client/lib/removeBookmark'
 import { setBookmark } from '@/features/bookmarks/client/lib/setBookmark'
 import type { BookmarkListItem } from '@/features/bookmarks/server/api'
-import { PromptMarkdown } from '@/features/drill/client/components/PromptMarkdown'
+import { PromptMarkdown } from '@/features/drill/client/components/atoms/PromptMarkdown'
 import { QUESTION_TYPE_LABELS } from '@/features/drill/constants'
 import { usePendingAction } from '@/hooks/usePendingAction'
+
+import { masteryChipVariants } from './BookmarkRow.variants'
 
 interface BookmarkRowProps {
   item: BookmarkListItem

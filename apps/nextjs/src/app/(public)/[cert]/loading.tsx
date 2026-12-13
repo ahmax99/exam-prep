@@ -1,6 +1,6 @@
 import { Skeleton, SkeletonRegion } from '@/components/atoms'
 import { PageTemplate } from '@/components/layout'
-import { RecommendedDrillSkeleton } from '@/features/drill/server/components/RecommendedDrillSkeleton'
+import { RecommendedDrillSkeleton } from '@/features/drill/server/components/organisms/RecommendedDrillSkeleton'
 
 const EXAM_ROWS = [0, 1]
 const TOPIC_ROWS = [0, 1, 2, 3]

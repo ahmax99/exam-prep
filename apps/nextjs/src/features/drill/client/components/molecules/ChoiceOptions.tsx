@@ -1,5 +1,6 @@
 'use client'
 
+import { PromptMarkdown } from '@/features/drill/client/components/atoms/PromptMarkdown'
 import type { QuestionType } from '@/lib/prisma'
 import { cn } from '@/utils/mergeClass'
 
@@ -7,7 +8,6 @@ import {
   choiceLetterVariants,
   choiceOptionVariants
 } from './ChoiceOptions.variants'
-import { PromptMarkdown } from './PromptMarkdown'
 
 interface ChoiceOption {
   letter: string

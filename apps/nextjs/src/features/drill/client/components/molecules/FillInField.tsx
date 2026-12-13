@@ -3,12 +3,12 @@
 import { useEffect, useRef } from 'react'
 
 import { MicroLabel } from '@/components/atoms'
+import { ExplanationPanel } from '@/features/drill/client/components/atoms/ExplanationPanel'
+import { PromptMarkdown } from '@/features/drill/client/components/atoms/PromptMarkdown'
 import type { AnswerVerdict } from '@/features/drill/schemas/answerVerdict.schema'
 import { cn } from '@/utils/mergeClass'
 
-import { ExplanationPanel } from './ExplanationPanel'
 import { fillInFieldVariants } from './FillInField.variants'
-import { PromptMarkdown } from './PromptMarkdown'
 
 interface FillInFieldProps {
   value: string

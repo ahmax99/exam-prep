@@ -1,9 +1,9 @@
 import { ChevronDown } from 'lucide-react'
 
 import type { BookmarkListItem } from '@/features/bookmarks/server/api'
-import { AnswerChip } from '@/features/drill/client/components/AnswerChip'
-import { ExplanationPanel } from '@/features/drill/client/components/ExplanationPanel'
-import { PromptMarkdown } from '@/features/drill/client/components/PromptMarkdown'
+import { AnswerChip } from '@/features/drill/client/components/atoms/AnswerChip'
+import { ExplanationPanel } from '@/features/drill/client/components/atoms/ExplanationPanel'
+import { PromptMarkdown } from '@/features/drill/client/components/atoms/PromptMarkdown'
 import { cn } from '@/utils/mergeClass'
 
 interface BookmarkAnswerProps {

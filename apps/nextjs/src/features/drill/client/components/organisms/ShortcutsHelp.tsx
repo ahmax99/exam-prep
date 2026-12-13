@@ -10,9 +10,8 @@ import {
   SheetHeader,
   SheetTitle
 } from '@/components/molecules/Sheet'
+import { ShortcutsList } from '@/features/drill/client/components/molecules/ShortcutsList'
 import type { Shortcut } from '@/features/drill/lib/shortcuts'
-
-import { ShortcutsList } from './ShortcutsList'
 
 interface ShortcutsHelpProps {
   isOpen: boolean

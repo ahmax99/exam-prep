@@ -1,8 +1,7 @@
 'use client'
 
 import { Button } from '@/components/atoms'
-
-import type { FailedSubmit } from '../hooks/useDrillSubmissions'
+import type { FailedSubmit } from '@/features/drill/client/hooks/useDrillSubmissions'
 
 const SUBMIT_ERROR_MESSAGES: Record<FailedSubmit['kind'], string> = {
   answer: "We couldn't save your answer. Nothing was recorded — try again.",

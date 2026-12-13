@@ -1,9 +1,8 @@
 'use client'
 
 import { MicroLabel } from '@/components/atoms'
+import { ShortcutsList } from '@/features/drill/client/components/molecules/ShortcutsList'
 import type { Shortcut } from '@/features/drill/lib/shortcuts'
-
-import { ShortcutsList } from './ShortcutsList'
 
 interface DrillContextRailProps {
   currentIndex: number

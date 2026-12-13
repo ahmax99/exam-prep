@@ -2,10 +2,10 @@ import {
   runDateFormatter,
   type HistoryRow
 } from '@/features/drill/lib/runHistory'
+import { RunStatus } from '@/features/drill/server/components/atoms/RunStatus'
 import { cn } from '@/utils/mergeClass'
 
 import { historyDeltaVariants } from './RunHistoryTable.variants'
-import { RunStatus } from './RunStatus'
 
 interface RunHistoryTableProps {
   rows: HistoryRow[]

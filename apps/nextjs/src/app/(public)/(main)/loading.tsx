@@ -1,6 +1,6 @@
 import { Skeleton, SkeletonRegion } from '@/components/atoms'
 import { PageTemplate } from '@/components/layout'
-import { RecommendedDrillSkeleton } from '@/features/drill/server/components/RecommendedDrillSkeleton'
+import { RecommendedDrillSkeleton } from '@/features/drill/server/components/organisms/RecommendedDrillSkeleton'
 
 const OBJECTIVE_ROWS = [0, 1, 2, 3, 4]
 const STAT_CELLS = [0, 1, 2, 3]

@@ -10,7 +10,7 @@ import { describeScope } from '@/features/drill/lib/scopeDescription'
 import { defaultSessionSize } from '@/features/drill/lib/sessionSize'
 import { drillLauncherParamsSchema } from '@/features/drill/schemas/drillLauncherParams.schema'
 import { getDrillSetup } from '@/features/drill/server/api'
-import { DrillSetup } from '@/features/drill/server/components/DrillSetup'
+import { DrillSetup } from '@/features/drill/server/components/organisms/DrillSetup'
 import { catchAsyncError } from '@/features/error/utils/catchError'
 import { generatePageMetadata } from '@/features/metadata/utils/generatePageMetadata'
 

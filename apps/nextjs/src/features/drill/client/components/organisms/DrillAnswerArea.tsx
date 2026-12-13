@@ -1,11 +1,10 @@
 'use client'
 
+import { ExplanationPanel } from '@/features/drill/client/components/atoms/ExplanationPanel'
+import { ChoiceOptions } from '@/features/drill/client/components/molecules/ChoiceOptions'
+import { FillInField } from '@/features/drill/client/components/molecules/FillInField'
 import type { AnswerVerdict } from '@/features/drill/schemas/answerVerdict.schema'
 import type { QuestionType } from '@/lib/prisma'
-
-import { ChoiceOptions } from './ChoiceOptions'
-import { ExplanationPanel } from './ExplanationPanel'
-import { FillInField } from './FillInField'
 
 interface DrillAnswerAreaProps {
   questionId: string

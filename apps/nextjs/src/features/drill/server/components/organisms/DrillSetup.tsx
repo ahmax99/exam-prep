@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 import { Button, MicroLabel } from '@/components/atoms'
-import { DrillSetupForm } from '@/features/drill/client/components/DrillSetupForm'
+import { DrillSetupForm } from '@/features/drill/client/components/molecules/DrillSetupForm'
 import { runDateFormatter } from '@/features/drill/lib/runHistory'
 import type { StartRunInput } from '@/features/drill/schemas/startRun.schema'
 

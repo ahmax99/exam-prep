@@ -1,7 +1,7 @@
 import '../styles/globals.css'
 import { DynamicMarker } from '@/components/layout'
 import { mono, sans } from '@/config/fonts'
-import { ThemedToaster } from '@/features/theme/client/components/ThemedToaster'
+import { ThemedToaster } from '@/features/theme/client/components/organisms/ThemedToaster'
 import { ThemeProvider } from '@/features/theme/client/providers/ThemeProvider'
 import { cn } from '@/utils/mergeClass'
 

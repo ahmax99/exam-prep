@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
 import { Button } from '@/components/atoms'
-import { PromptMarkdown } from '@/features/drill/client/components/PromptMarkdown'
+import { PromptMarkdown } from '@/features/drill/client/components/atoms/PromptMarkdown'
 
 interface SkippedDetail {
   id: string

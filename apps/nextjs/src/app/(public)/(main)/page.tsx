@@ -3,14 +3,14 @@ import { redirect } from 'next/navigation'
 import { PageTemplate } from '@/components/layout'
 import { getCertifications } from '@/features/catalog/server/api'
 import { recommendDrill } from '@/features/drill/lib/recommendation'
-import { RecommendedDrill } from '@/features/drill/server/components/RecommendedDrill'
+import { RecommendedDrill } from '@/features/drill/server/components/organisms/RecommendedDrill'
 import { generatePageMetadata } from '@/features/metadata/utils/generatePageMetadata'
 import {
   getDashboard,
   getWeakestObjectives
 } from '@/features/progress/server/api'
-import { CertificationCard } from '@/features/progress/server/components/CertificationCard'
-import { WeakestObjectivesPanel } from '@/features/progress/server/components/WeakestObjectivesPanel'
+import { CertificationCard } from '@/features/progress/server/components/organisms/CertificationCard'
+import { WeakestObjectivesPanel } from '@/features/progress/server/components/organisms/WeakestObjectivesPanel'
 import { cn } from '@/utils/mergeClass'
 
 export const dynamic = 'force-dynamic'

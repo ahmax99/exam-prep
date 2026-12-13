@@ -1,16 +1,15 @@
 import Link from 'next/link'
 
-import { DeleteRunButton } from '@/features/drill/client/components/DeleteRunButton'
+import { DeleteRunButton } from '@/features/drill/client/components/molecules/DeleteRunButton'
 import {
   runCompletion,
   runDateFormatter
 } from '@/features/drill/lib/runHistory'
 import { describeScope } from '@/features/drill/lib/scopeDescription'
 import type { RunHistoryEntry } from '@/features/drill/server/api'
+import { RunStatus } from '@/features/drill/server/components/atoms/RunStatus'
 import { cn } from '@/utils/mergeClass'
 import { toPercent } from '@/utils/toPercent'
-
-import { RunStatus } from './RunStatus'
 
 interface RunListProps {
   certSlug: string

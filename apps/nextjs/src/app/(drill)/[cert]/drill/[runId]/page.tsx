@@ -1,6 +1,6 @@
 import { notFound, redirect } from 'next/navigation'
 
-import { DrillCard } from '@/features/drill/client/components/DrillCard'
+import { DrillCard } from '@/features/drill/client/components/organisms/DrillCard'
 import { planDrillSession } from '@/features/drill/lib/drillSession'
 import {
   drillRunSearchParamsSchema,

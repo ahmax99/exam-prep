@@ -6,11 +6,10 @@ import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 
 import { Button } from '@/components/atoms'
+import { startRun } from '@/features/drill/client/lib/startRun'
 import { sessionSizeChoices } from '@/features/drill/lib/sessionSize'
 import type { StartRunInput } from '@/features/drill/schemas/startRun.schema'
 import { usePendingAction } from '@/hooks/usePendingAction'
-
-import { startRun } from '../lib/startRun'
 
 interface DrillSetupFormProps {
   scope: Pick<StartRunInput, 'scopeKind' | 'scopeValue' | 'certSlug'>

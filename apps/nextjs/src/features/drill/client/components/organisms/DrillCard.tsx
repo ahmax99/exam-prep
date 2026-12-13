@@ -4,6 +4,17 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 
+import { PromptMarkdown } from '@/features/drill/client/components/atoms/PromptMarkdown'
+import { DrillActionBar } from '@/features/drill/client/components/molecules/DrillActionBar'
+import { DrillSubmitError } from '@/features/drill/client/components/molecules/DrillSubmitError'
+import { QuestionMeta } from '@/features/drill/client/components/molecules/QuestionMeta'
+import { SelfGradePanel } from '@/features/drill/client/components/molecules/SelfGradePanel'
+import { useCardFocus } from '@/features/drill/client/hooks/useCardFocus'
+import type { QuestionState } from '@/features/drill/client/hooks/useDrillAnswers'
+import { useDrillState } from '@/features/drill/client/hooks/useDrillState'
+import { useDrillShortcuts } from '@/features/drill/client/hooks/useShortcutKeys'
+import { finishRun } from '@/features/drill/client/lib/finishRun'
+import { buildLiveAnnouncement } from '@/features/drill/client/lib/verdictAnnouncement'
 import {
   canSubmitAnswer,
   nextSelection,
@@ -12,20 +23,8 @@ import {
 import { usePendingAction } from '@/hooks/usePendingAction'
 import type { QuestionType } from '@/lib/prisma'
 
-import { useCardFocus } from '../hooks/useCardFocus'
-import type { QuestionState } from '../hooks/useDrillAnswers'
-import { useDrillState } from '../hooks/useDrillState'
-import { useDrillShortcuts } from '../hooks/useShortcutKeys'
-import { finishRun } from '../lib/finishRun'
-import { buildLiveAnnouncement } from '../lib/verdictAnnouncement'
-
-import { DrillActionBar } from './DrillActionBar'
 import { DrillAnswerArea } from './DrillAnswerArea'
 import { DrillContextRail } from './DrillContextRail'
-import { DrillSubmitError } from './DrillSubmitError'
-import { PromptMarkdown } from './PromptMarkdown'
-import { QuestionMeta } from './QuestionMeta'
-import { SelfGradePanel } from './SelfGradePanel'
 import { ShortcutsHelp } from './ShortcutsHelp'
 import { SkippedPanel } from './SkippedPanel'
 

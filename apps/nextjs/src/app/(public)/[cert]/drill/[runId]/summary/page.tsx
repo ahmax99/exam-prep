@@ -4,7 +4,7 @@ import { ChevronDown } from 'lucide-react'
 
 import { PageTemplate } from '@/components/layout'
 import { requireCertification } from '@/features/catalog/server/api'
-import { SummaryActions } from '@/features/drill/client/components/SummaryActions'
+import { SummaryActions } from '@/features/drill/client/components/molecules/SummaryActions'
 import { toHistoryRows } from '@/features/drill/lib/runHistory'
 import {
   buildHeadline,
@@ -13,10 +13,10 @@ import {
 import { describeScope } from '@/features/drill/lib/scopeDescription'
 import { idSchema } from '@/features/drill/schemas/run.schema'
 import { getRunHistory, getRunSummary } from '@/features/drill/server/api'
-import { MissReview } from '@/features/drill/server/components/MissReview'
-import { RunHistoryTable } from '@/features/drill/server/components/RunHistoryTable'
-import { RunSummary } from '@/features/drill/server/components/RunSummary'
-import { SkippedReview } from '@/features/drill/server/components/SkippedReview'
+import { MissReview } from '@/features/drill/server/components/organisms/MissReview'
+import { RunHistoryTable } from '@/features/drill/server/components/organisms/RunHistoryTable'
+import { RunSummary } from '@/features/drill/server/components/organisms/RunSummary'
+import { SkippedReview } from '@/features/drill/server/components/organisms/SkippedReview'
 import { orNotFound } from '@/features/error/utils/orNotFound'
 import { generatePageMetadata } from '@/features/metadata/utils/generatePageMetadata'
 

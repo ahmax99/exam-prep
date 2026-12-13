@@ -39,7 +39,15 @@ The eight features today: **drill** (the queue builder, the grader, the mastery 
 
 There is no `common/` layer — the marketing sections that justified one were deleted with the boilerplate content they belonged to. Don't reintroduce it for a single component.
 
-Atoms never import from molecules or organisms. Molecules import atoms only. Feature-specific UI belongs in `features/<name>/client/components/` or `features/<name>/server/components/`, not in `src/components/`.
+Atoms never import from molecules or organisms. Molecules import atoms only. Feature-specific UI belongs in the feature, not in `src/components/`.
+
+**Feature components follow the same atomic layers**, inside each execution context: `features/<name>/client/components/{atoms,molecules,organisms}/` and `features/<name>/server/components/{atoms,molecules,organisms}/` (create a layer folder only when it has a component). A `.variants.ts` file sits next to its component.
+
+- `atoms/` — the smallest feature-specific pieces: one element or primitive (`PromptMarkdown`, `AnswerChip`, `RunStatus`, `BookmarkToggle`).
+- `molecules/` — a small group that works as one unit: a field, a form, a button row, a meta line (`ChoiceOptions`, `FillInField`, `DrillSetupForm`, `SummaryActions`, `BookmarkAnswer`).
+- `organisms/` — a distinct section of a page: a card, panel, list, table or sheet (`DrillCard`, `RunList`, `MissReview`, `TopicMasteryPanel`).
+
+A feature component imports only from its own layer or lower ones, feature or shared: an atom never imports a molecule or organism, and a molecule never imports an organism. Server components may render client components from the same layer or lower; client components never import server ones. Layout stays in `src/components/layout/` and pages.
 
 This app has no authentication — there is no `features/auth/`, no session cookie, and no middleware gating routes. If a feature needs a signed-in user, that's new design work: pick an auth provider and flow, decide where session state lives, and re-derive an authorization model before assuming a caller identity anywhere in `server/`.
 

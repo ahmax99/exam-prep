@@ -2,7 +2,7 @@
 
 import type { Ref } from 'react'
 
-import { BookmarkToggle } from '@/features/bookmarks/client/components/BookmarkToggle'
+import { BookmarkToggle } from '@/features/bookmarks/client/components/atoms/BookmarkToggle'
 import { QUESTION_TYPE_LABELS } from '@/features/drill/constants'
 import type { QuestionType } from '@/lib/prisma'
 
