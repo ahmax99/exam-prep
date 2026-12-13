@@ -40,24 +40,31 @@ export default async function DrillRunPage({
   )
   const answered = new Set(answeredQuestionIds)
 
-  const requestedIndex = questions.findIndex(
+  // A finished run is reopened only to answer its skips, so queue just those.
+  const isSkippedReview = run.finishedAt !== null
+  const queue = isSkippedReview
+    ? questions.filter((question) => !answered.has(question.id))
+    : questions
+  const queueAnsweredIds = isSkippedReview ? [] : answeredQuestionIds
+
+  const requestedIndex = queue.findIndex(
     (question) =>
       question.id === requestedQuestionId && !answered.has(question.id)
   )
   const startIndex =
     requestedIndex === -1
-      ? questions.findIndex((question) => !answered.has(question.id))
+      ? queue.findIndex((question) => !answered.has(question.id))
       : requestedIndex
 
   if (startIndex === -1) redirect(`/${cert}/drill/${runId}/summary`)
 
-  const lastAnsweredIndex = questions.reduce(
+  const lastAnsweredIndex = queue.reduce(
     (last, question, index) => (answered.has(question.id) ? index : last),
     -1
   )
-  const frontier = run.finishedAt ? questions.length : lastAnsweredIndex + 1
+  const frontier = isSkippedReview ? 0 : lastAnsweredIndex + 1
 
-  const drillQuestions = questions.map((question) => ({
+  const drillQuestions = queue.map((question) => ({
     id: question.id,
     objective: question.objective,
     topic: question.topic,
@@ -77,7 +84,7 @@ export default async function DrillRunPage({
     >
       <div className="mx-auto w-full max-w-[1072px]">
         <DrillCard
-          answeredQuestionIds={answeredQuestionIds}
+          answeredQuestionIds={queueAnsweredIds}
           certSlug={cert}
           frontier={frontier}
           questions={drillQuestions}
