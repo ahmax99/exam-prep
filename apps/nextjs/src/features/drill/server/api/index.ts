@@ -254,7 +254,8 @@ export interface RunHistoryEntry {
   total: number
 }
 
-// Without a scope, lists every run in the certification.
+// Without a scope, lists every run in the certification. A run nobody
+// answered or finished is left out: opening a drill link creates one.
 export const getRunHistory = async ({
   certSlug,
   scope
@@ -263,7 +264,11 @@ export const getRunHistory = async ({
   scope?: Pick<StartRunInput, 'scopeKind' | 'scopeValue'>
 }): Promise<RunHistoryEntry[]> => {
   const runs = await prisma.drillRun.findMany({
-    where: { certification: { slug: certSlug }, ...scope },
+    where: {
+      certification: { slug: certSlug },
+      ...scope,
+      OR: [{ finishedAt: { not: null } }, { attempts: { some: {} } }]
+    },
     orderBy: { startedAt: 'desc' },
     take: RUN_HISTORY_LIMIT,
     select: { ...runHeaderSelect, questionIds: true }
