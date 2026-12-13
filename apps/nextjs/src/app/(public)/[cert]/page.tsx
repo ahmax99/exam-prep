@@ -5,10 +5,10 @@ import {
   getQuestionMix,
   requireCertification
 } from '@/features/catalog/server/api'
-import { ExamList } from '@/features/catalog/server/components/ExamList'
-import { TopicMasteryPanel } from '@/features/catalog/server/components/TopicMasteryPanel'
+import { ExamList } from '@/features/catalog/server/components/organisms/ExamList'
+import { TopicMasteryPanel } from '@/features/catalog/server/components/organisms/TopicMasteryPanel'
 import { recommendDrill } from '@/features/drill/lib/recommendation'
-import { RecommendedDrill } from '@/features/drill/server/components/RecommendedDrill'
+import { RecommendedDrill } from '@/features/drill/server/components/organisms/RecommendedDrill'
 import { generatePageMetadata } from '@/features/metadata/utils/generatePageMetadata'
 import { sumMastery } from '@/features/progress/lib/mastery'
 import {
@@ -17,8 +17,8 @@ import {
   getWeakestObjectives,
   RECENT_OUTCOME_DAYS
 } from '@/features/progress/server/api'
-import { OverallMasteryCard } from '@/features/progress/server/components/OverallMasteryCard'
-import { WeakestObjectivesPanel } from '@/features/progress/server/components/WeakestObjectivesPanel'
+import { OverallMasteryCard } from '@/features/progress/server/components/organisms/OverallMasteryCard'
+import { WeakestObjectivesPanel } from '@/features/progress/server/components/organisms/WeakestObjectivesPanel'
 
 export const dynamic = 'force-dynamic'
 

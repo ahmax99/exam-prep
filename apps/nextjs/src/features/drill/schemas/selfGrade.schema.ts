@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { idSchema } from '@/features/drill/schemas/run.schema'
+import { idSchema } from './run.schema'
 
 export const selfGradeSchema = z.object({
   questionId: idSchema,

@@ -1,7 +1,8 @@
 import { z } from 'zod'
 
-import { BOOKMARK_NOTE_MAX_LENGTH } from '@/features/bookmarks/constants'
 import { idSchema } from '@/features/drill/schemas/run.schema'
+
+import { BOOKMARK_NOTE_MAX_LENGTH } from '../constants'
 
 export const bookmarkQuestionIdSchema = idSchema
 

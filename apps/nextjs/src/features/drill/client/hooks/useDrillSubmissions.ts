@@ -1,13 +1,10 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 
-import type { ResultAsync } from 'neverthrow'
-import { toast } from 'sonner'
+import { usePendingAction } from '@/hooks/usePendingAction'
 
-import type { AnswerVerdict } from '@/features/drill/schemas/answerVerdict.schema'
-import type { AppError } from '@/features/error/lib/AppError'
-
+import type { AnswerVerdict } from '../../schemas/answerVerdict.schema'
 import { selfGrade } from '../lib/selfGrade'
 import { submitAnswer } from '../lib/submitAnswer'
 
@@ -31,40 +28,13 @@ interface UseDrillSubmissionsParams {
   verdictFor: (questionId: string) => AnswerVerdict | null
 }
 
-const usePendingRequest = () => {
-  const [isPending, setIsPending] = useState(false)
-  const isPendingRef = useRef(false)
-
-  const run = <T>(
-    start: () => ResultAsync<T, AppError>,
-    onSuccess: (value: T) => void,
-    onFailure: (error: AppError) => void
-  ) => {
-    if (isPendingRef.current) return
-    isPendingRef.current = true
-    setIsPending(true)
-
-    start()
-      .match(onSuccess, (error) => {
-        onFailure(error)
-        toast.error(error.message)
-      })
-      .finally(() => {
-        isPendingRef.current = false
-        setIsPending(false)
-      })
-  }
-
-  return { isPending, run }
-}
-
 export const useDrillSubmissions = ({
   runId,
   patchQuestionState,
   verdictFor
 }: UseDrillSubmissionsParams) => {
-  const answer = usePendingRequest()
-  const selfGrading = usePendingRequest()
+  const answer = usePendingAction()
+  const selfGrading = usePendingAction()
   const [failedSubmit, setFailedSubmit] = useState<FailedSubmit | null>(null)
 
   const runSubmitAnswer = (questionId: string, response: string | string[]) => {
@@ -73,8 +43,12 @@ export const useDrillSubmissions = ({
         setFailedSubmit(null)
         return submitAnswer({ runId, questionId, response })
       },
-      (result) => patchQuestionState(questionId, { verdict: result }),
-      () => setFailedSubmit({ kind: 'answer', questionId, response })
+      {
+        onSuccess: (result) =>
+          patchQuestionState(questionId, { verdict: result }),
+        onFailure: () =>
+          setFailedSubmit({ kind: 'answer', questionId, response })
+      }
     )
   }
 
@@ -89,16 +63,17 @@ export const useDrillSubmissions = ({
         setFailedSubmit(null)
         return selfGrade({ runId, questionId, hadIt, response })
       },
-      (gradedVerdict) => {
-        patchQuestionState(questionId, {
-          selfGradeOutcome: hadIt ? 'had-it' : 'missed-it',
-
-          verdict: capturedVerdict
-            ? { ...capturedVerdict, verdict: gradedVerdict }
-            : capturedVerdict
-        })
-      },
-      () => setFailedSubmit({ kind: 'self-grade', questionId, hadIt, response })
+      {
+        onSuccess: (gradedVerdict) =>
+          patchQuestionState(questionId, {
+            selfGradeOutcome: hadIt ? 'had-it' : 'missed-it',
+            verdict: capturedVerdict
+              ? { ...capturedVerdict, verdict: gradedVerdict }
+              : capturedVerdict
+          }),
+        onFailure: () =>
+          setFailedSubmit({ kind: 'self-grade', questionId, hadIt, response })
+      }
     )
   }
 

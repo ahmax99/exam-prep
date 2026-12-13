@@ -6,8 +6,8 @@ import {
   answerPhase,
   type AnswerPhase,
   type SelfGradeOutcome
-} from '@/features/drill/lib/answerPhase'
-import type { AnswerVerdict } from '@/features/drill/schemas/answerVerdict.schema'
+} from '../../lib/answerPhase'
+import type { AnswerVerdict } from '../../schemas/answerVerdict.schema'
 
 export type { SelfGradeOutcome }
 

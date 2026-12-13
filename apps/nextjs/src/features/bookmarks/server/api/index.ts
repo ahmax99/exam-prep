@@ -1,4 +1,6 @@
 import 'server-only'
+import { inCertification } from '@/features/catalog/lib/inCertification'
+import { revealSelect } from '@/features/drill/server/api/shared'
 import { AppError } from '@/features/error/lib/AppError'
 import { type MasteryState, prisma, type QuestionType } from '@/lib/prisma'
 
@@ -48,27 +50,14 @@ export const removeBookmark = async (questionId: string) => {
 
 export const listBookmarks = async (certSlug: string) => {
   const rows = await prisma.bookmark.findMany({
-    where: { question: { exam: { certification: { slug: certSlug } } } },
+    where: { question: inCertification(certSlug) },
     orderBy: { createdAt: 'desc' },
     select: {
       questionId: true,
       note: true,
       createdAt: true,
       question: {
-        select: {
-          objective: true,
-          type: true,
-          prompt: true,
-          options: {
-            select: { letter: true, text: true },
-            orderBy: { letter: 'asc' }
-          },
-          correctLetters: true,
-          answerDisplay: true,
-          explanation: true,
-          exam: { select: { code: true } },
-          progress: { select: { state: true } }
-        }
+        select: { ...revealSelect, progress: { select: { state: true } } }
       }
     }
   })
@@ -91,6 +80,6 @@ export const listBookmarks = async (certSlug: string) => {
 
 export const countBookmarks = async (certSlug: string) => {
   return prisma.bookmark.count({
-    where: { question: { exam: { certification: { slug: certSlug } } } }
+    where: { question: inCertification(certSlug) }
   })
 }

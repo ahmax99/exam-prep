@@ -1,6 +1,8 @@
-import type { SelfGradeOutcome } from '@/features/drill/lib/answerPhase'
-import type { AnswerVerdict } from '@/features/drill/schemas/answerVerdict.schema'
 import type { QuestionType } from '@/lib/prisma'
+
+import type { AnswerVerdict } from '../schemas/answerVerdict.schema'
+
+import type { SelfGradeOutcome } from './answerPhase'
 
 export interface RestoredAnswer {
   selectedLetters: string[]

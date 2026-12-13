@@ -1,4 +1,4 @@
-import type { DrillLauncherParams } from '@/features/drill/schemas/drillLauncherParams.schema'
+import type { DrillLauncherParams } from '../schemas/drillLauncherParams.schema'
 
 type DrillHrefParams = Pick<DrillLauncherParams, 'scopeKind'> &
   Partial<Pick<DrillLauncherParams, 'scopeValue' | 'limit'>>

@@ -2,8 +2,9 @@ import 'server-only'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 
-import { certSlugSchema } from '@/features/catalog/schemas/certPageParams.schema'
 import { orNotFound } from '@/features/error/utils/orNotFound'
+
+import { certSlugSchema } from '../../schemas/certPageParams.schema'
 
 import { getCertification } from './getCertification'
 

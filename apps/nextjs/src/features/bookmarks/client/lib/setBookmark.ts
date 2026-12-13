@@ -1,8 +1,9 @@
 import ky from 'ky'
 
-import { bookmarkSchema } from '@/features/bookmarks/schemas/bookmark.schema'
 import { catchAsyncError } from '@/features/error/utils/catchError'
 import { parseResponse } from '@/features/error/utils/parseResponse'
+
+import { bookmarkSchema } from '../../schemas/bookmark.schema'
 
 interface SetBookmarkParams {
   questionId: string

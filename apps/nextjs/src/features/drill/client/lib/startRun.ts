@@ -1,10 +1,11 @@
 import ky from 'ky'
 
-import type { RetryRunInput } from '@/features/drill/schemas/retryRun.schema'
-import { runCreatedSchema } from '@/features/drill/schemas/runCreated.schema'
-import type { StartRunInput } from '@/features/drill/schemas/startRun.schema'
 import { catchAsyncError } from '@/features/error/utils/catchError'
 import { parseResponse } from '@/features/error/utils/parseResponse'
+
+import type { RetryRunInput } from '../../schemas/retryRun.schema'
+import { runCreatedSchema } from '../../schemas/runCreated.schema'
+import type { StartRunInput } from '../../schemas/startRun.schema'
 
 const parseRunCreated = parseResponse(
   runCreatedSchema,

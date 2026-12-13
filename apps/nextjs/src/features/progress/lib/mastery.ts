@@ -51,16 +51,3 @@ export const sumMastery = (all: readonly MasteryCounts[]): MasteryCounts =>
     }),
     EMPTY_COUNTS
   )
-
-// Groups rows by key, keeping the order each key first appears in.
-export const groupBy = <Row>(
-  rows: readonly Row[],
-  keyOf: (row: Row) => string
-): Row[][] => {
-  const groups = new Map<string, Row[]>()
-  for (const row of rows) {
-    const key = keyOf(row)
-    groups.set(key, [...(groups.get(key) ?? []), row])
-  }
-  return [...groups.values()]
-}

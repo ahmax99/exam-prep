@@ -1,8 +1,9 @@
 import ky from 'ky'
 
-import { answerVerdictSchema } from '@/features/drill/schemas/answerVerdict.schema'
 import { catchAsyncError } from '@/features/error/utils/catchError'
 import { parseResponse } from '@/features/error/utils/parseResponse'
+
+import { answerVerdictSchema } from '../../schemas/answerVerdict.schema'
 
 interface SubmitAnswerParams {
   runId: string

@@ -3,7 +3,7 @@ import { PageTemplate } from '@/components/layout'
 import { requireCertification } from '@/features/catalog/server/api'
 import { RUN_HISTORY_LIMIT } from '@/features/drill/constants'
 import { getRunHistory } from '@/features/drill/server/api'
-import { RunList } from '@/features/drill/server/components/RunList'
+import { RunList } from '@/features/drill/server/components/organisms/RunList'
 import { generatePageMetadata } from '@/features/metadata/utils/generatePageMetadata'
 
 export const dynamic = 'force-dynamic'

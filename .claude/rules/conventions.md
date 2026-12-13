@@ -11,7 +11,7 @@ The concrete "how to write code here" rules. `architecture.md` covers _where thi
 
 ## Code Style
 
-- Prefer `const` arrow functions over `function` declarations: `const fn = () => {}` not `function fn() {}`. **Exception:** TypeScript function overloads require the `function` keyword (e.g., a utility with multiple call signatures); the `function` keyword is acceptable only in that case.
+- Prefer `const` arrow functions over `function` declarations for helpers, hooks and utilities: `const fn = () => {}` not `function fn() {}`. **Exceptions:** React components and Next.js pages/layouts are `function` declarations (the shadcn style every component here already follows), and TypeScript function overloads require the `function` keyword.
 - Prefer `switch-case` over `else-if` chains when 3 or more branches test the same discriminant expression. For simple value-to-value mappings, prefer a `Record<K, V>` lookup table over both (exhaustiveness is enforced by the type).
 
 ## Validation
@@ -30,12 +30,13 @@ Always use named exports, never default exports — except where Next.js require
 
 ## Frontend Components (nextjs)
 
-- Use CVA (`class-variance-authority`) for variant systems in atoms and organisms; co-export `<Name>Variants` alongside the component for consumers that need raw class strings.
+- Use CVA (`class-variance-authority`) for variant systems in atoms; co-export `<Name>Variants` alongside the component for consumers that need raw class strings.
 - Mark each component's root element with `data-slot="<component-name>"` (e.g. `data-slot="button"`) to enable parent styling via attribute selectors.
 - Compose subcomponents (e.g. `Card`, `CardHeader`, `CardContent`) as separate named exports from a single file — not separate files.
 - Atoms and molecules carry no `'use client'` directive by default; add it only when event handlers, hooks, or browser APIs are genuinely required.
-- Feature-specific components go in `features/<name>/client/components/` (client) or `features/<name>/server/components/` (server); never in `src/components/`.
-- Server components (`features/<name>/server/components/`) must have no `'use client'`, no React hooks, and no browser APIs.
+- Feature-specific components go in `features/<name>/client/components/<layer>/` (client) or `features/<name>/server/components/<layer>/` (server), where `<layer>` is `atoms`, `molecules` or `organisms` (see `architecture.md`); never in `src/components/`. Feature layers have no `index.ts` barrels.
+- Inside a feature, import its own files by relative path to the module itself (`../atoms/RunStatus`, `../../api/runHistory`), never through `@/features/<same-feature>/…` or a barrel such as `server/api/index.ts`. The `@/features/...` alias and the `server/api` barrels are for imports from other features and from `app/`.
+- Server components (`features/<name>/server/components/**`) must have no `'use client'`, no React hooks, and no browser APIs.
 
 ## Rendering (nextjs)
 
@@ -52,6 +53,6 @@ Cache Components is **not** enabled — there is no `cacheComponents` flag in `n
 The pipeline itself (`server/api` throws `AppError` → `withRequestLogging` for routes, `app/error.tsx` + `instrumentation.ts` for pages; codes in `features/error/constants/errorDefinition.ts`) is described in `architecture.md`. Conventions on top of it:
 
 - Don't wrap `server/api` functions in `catchAsyncError` or return `ResultAsync` from them, and don't add per-page `log.error` + fallback UI: the boundary already logs and renders the failure. Use `orNotFound(...)` in a page when a `NOT_FOUND` should render the 404 page.
-- A page catches an error itself only when it renders something specific for it (e.g. the drill launcher's "Nothing to drill" for `NOT_FOUND`); it does that with `catchAsyncError(...)` and rethrows anything else.
+- A page catches an error itself only when it renders something specific for it; it does that with `catchAsyncError(...)` and rethrows anything else. Prefer designing the case out instead: the drill launcher shows "Nothing to drill" from a count of zero, and a bad scope fails its Zod schema (→ 404) before any query runs.
 - Prefer the shared `catchError` utils (`src/features/error/utils/catchError.ts`) over hand-written `try/catch`: `catchAsyncError(promise)` for async work at a boundary or in client code; `catchSyncError(() => …)` for expected, recoverable failures (parsing untrusted data, `new URL(...)`, `JSON.parse`).
 - Client code handles Results as values (`.match(...)`, `.unwrapOr(...)`). Never leak internal stack traces in responses.

@@ -26,18 +26,30 @@ Next.js App Router. Browser code never talks to Postgres or S3 directly — it r
 - `client/` — `'use client'` components, hooks, and client-side API callers.
 - `schemas/` — Zod; `lib/`, `utils/`, `constants/`, `providers/`.
 
-The eight features today: **drill** (the queue builder, the grader, the mastery transition, the card — by far the largest module in the app), **progress** (mastery roll-ups per certification and per objective), **catalog** (certifications, exams, topics), **bookmarks**, **media** (a read-only S3 image proxy — nothing uploads), **error**, **metadata** (page titles) and **theme**. Pure decision logic that neither layer owns — queue ordering, grading, the mastery state machine — lives in `drill/lib/` as plain functions, not in `server/api`.
+Client hooks used by more than one feature live in `src/hooks/` (e.g. `usePendingAction`, the one-request-at-a-time guard every client mutation uses).
+
+The eight features today: **drill** (the queue builder, the grader, the mastery transition, the card — by far the largest module in the app), **progress** (mastery roll-ups per certification and per objective), **catalog** (certifications, exams, topics), **bookmarks**, **media** (a read-only S3 image proxy — nothing uploads), **error**, **metadata** (page titles) and **theme**. Pure decision logic that neither layer owns — queue ordering, grading, the mastery state machine, where a session resumes (`drillSession.ts`), the keyboard shortcut table (`shortcuts.ts`) — lives in `drill/lib/` as plain functions, not in `server/api` or a page. Ending a run is an explicit `POST /api/drill/runs/[runId]/finish`; rendering a run summary never writes.
 
 **Component system** (`src/components/`): Atomic-design layers for cross-feature shared UI:
 
-- `atoms/` — primitives (Button, Separator, Skeleton…); CVA for variants; root element marked `data-slot="<name>"`.
+- `atoms/` — primitives (`Button`, `Skeleton`, `MasteryBar`…) and the shared looks every feature reuses: `Panel` (the bordered card surface), `ListHeader` / `ListRow` / `ListRowLink` (tabular lists), `Title`, `Text` and `Numeric` (type), `Figure`, `Stat`, `Swatch`, `ChipLink`, `HeroCard`. CVA or a lookup table for variants; root element marked `data-slot="<name>"`.
 - `molecules/` — composites of atoms (AlertDialog, Logo…); may expose named subcomponents (e.g. `Card` + `CardHeader` + `CardContent` from one file, when a molecule needs one).
 - `organisms/` — complex interactive components combining molecules; may own local state and handlers (`Sidebar`, `ThemeToggle`).
 - `layout/` — page structure blocks (`PageTemplate`, `PageHeader`, `AppSidebar`, `BottomTabBar`, `DynamicMarker`).
 
 There is no `common/` layer — the marketing sections that justified one were deleted with the boilerplate content they belonged to. Don't reintroduce it for a single component.
 
-Atoms never import from molecules or organisms. Molecules import atoms only. Feature-specific UI belongs in `features/<name>/client/components/` or `features/<name>/server/components/`, not in `src/components/`.
+Atoms never import from molecules or organisms. Molecules import atoms only. Feature-specific UI belongs in the feature, not in `src/components/`.
+
+**Feature components follow the same atomic layers**, inside each execution context: `features/<name>/client/components/{atoms,molecules,organisms}/` and `features/<name>/server/components/{atoms,molecules,organisms}/` (create a layer folder only when it has a component). A `.variants.ts` file sits next to its component.
+
+- `atoms/` — the smallest feature-specific pieces: one element or primitive, styled (`PromptMarkdown`, `ChoiceOption`, `AnswerInput`, `RunStatus`, `BookmarkToggle`).
+- `molecules/` — a small group of atoms that works as one unit: a field, a form, a button row, a meta line, one row of a list (`ChoiceOptions`, `FillInField`, `DrillSetupForm`, `RunListRow`, `MissItem`, `BookmarkAnswer`).
+- `organisms/` — a distinct section of a page: a card, panel, list, table or sheet (`DrillCard`, `RunList`, `MissReview`, `TopicMasteryPanel`).
+
+A feature component imports only from its own layer or lower ones, feature or shared: an atom never imports a molecule or organism, and a molecule never imports an organism. Server components may render client components from the same layer or lower; client components never import server ones. Layout stays in `src/components/layout/` and pages.
+
+**Only atoms style.** An atom's own markup carries the look: colour, type, borders, backgrounds, radius, shadows, focus rings, transitions. Molecules and organisms only arrange what they compose (display, flex and grid, gap, margin, padding, sizing, alignment, overflow, order, responsive visibility, `sr-only`, entrance animation), and pass only those classes to the atoms they render. When a molecule needs a look no atom has, add an atom or a variant on one; don't style inline. This covers `src/components/` and feature components; pages in `app/` still style some of their own copy.
 
 This app has no authentication — there is no `features/auth/`, no session cookie, and no middleware gating routes. If a feature needs a signed-in user, that's new design work: pick an auth provider and flow, decide where session state lives, and re-derive an authorization model before assuming a caller identity anywhere in `server/`.
 

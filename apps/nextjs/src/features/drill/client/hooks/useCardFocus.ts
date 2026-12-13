@@ -2,8 +2,9 @@
 
 import { useEffect, type RefObject } from 'react'
 
-import type { AnswerVerdict } from '@/features/drill/schemas/answerVerdict.schema'
 import type { QuestionType } from '@/lib/prisma'
+
+import type { AnswerVerdict } from '../../schemas/answerVerdict.schema'
 
 import type { SelfGradeOutcome } from './useDrillAnswers'
 

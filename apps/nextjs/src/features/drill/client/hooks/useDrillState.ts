@@ -1,8 +1,8 @@
 'use client'
 
-import { selectableLetters } from '@/features/drill/lib/answerInput'
-import { isSelfGrading as toIsSelfGrading } from '@/features/drill/lib/answerPhase'
-import { selectSkippedIndexes } from '@/features/drill/lib/skipped'
+import { selectableLetters } from '../../lib/answerInput'
+import { isSelfGrading as toIsSelfGrading } from '../../lib/answerPhase'
+import { selectSkippedIndexes } from '../../lib/skipped'
 
 import { type QuestionState, useDrillAnswers } from './useDrillAnswers'
 import { useDrillCursor } from './useDrillCursor'
