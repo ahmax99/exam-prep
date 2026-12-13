@@ -5,12 +5,12 @@ import { ChevronDown } from 'lucide-react'
 import { PageTemplate } from '@/components/layout'
 import { requireCertification } from '@/features/catalog/server/api'
 import { SummaryActions } from '@/features/drill/client/components/SummaryActions'
+import { toHistoryRows } from '@/features/drill/lib/runHistory'
 import {
   buildHeadline,
-  describeScope,
-  toHistoryRows,
   weakSpotsExamCode
-} from '@/features/drill/lib/summary'
+} from '@/features/drill/lib/runOutcomes'
+import { describeScope } from '@/features/drill/lib/scopeDescription'
 import { idSchema } from '@/features/drill/schemas/run.schema'
 import { getRunHistory, getRunSummary } from '@/features/drill/server/api'
 import { MissReview } from '@/features/drill/server/components/MissReview'

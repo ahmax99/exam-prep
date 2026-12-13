@@ -2,10 +2,10 @@ import Link from 'next/link'
 
 import { DeleteRunButton } from '@/features/drill/client/components/DeleteRunButton'
 import {
-  describeScope,
   runCompletion,
   runDateFormatter
-} from '@/features/drill/lib/summary'
+} from '@/features/drill/lib/runHistory'
+import { describeScope } from '@/features/drill/lib/scopeDescription'
 import type { RunHistoryEntry } from '@/features/drill/server/api'
 import { cn } from '@/utils/mergeClass'
 import { toPercent } from '@/utils/toPercent'

@@ -1,14 +1,14 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 
 import { ArrowRight } from 'lucide-react'
-import { toast } from 'sonner'
 
 import { Button } from '@/components/atoms'
 import { sessionSizeChoices } from '@/features/drill/lib/sessionSize'
 import type { StartRunInput } from '@/features/drill/schemas/startRun.schema'
+import { usePendingAction } from '@/hooks/usePendingAction'
 
 import { startRun } from '../lib/startRun'
 
@@ -28,23 +28,15 @@ function DrillSetupForm({
 }: Readonly<DrillSetupFormProps>) {
   const router = useRouter()
   const [size, setSize] = useState(initialSize)
-  const [isStarting, setIsStarting] = useState(false)
-  const isStartingRef = useRef(false)
+  const starting = usePendingAction()
 
   // The run is created on submit (a POST), never by opening this page.
   const start = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (isStartingRef.current) return
-    isStartingRef.current = true
-    setIsStarting(true)
-    startRun({ ...scope, limit: size }).match(
-      ({ id }) => router.push(`/${scope.certSlug}/drill/${id}`),
-      (error) => {
-        toast.error(error.message)
-        isStartingRef.current = false
-        setIsStarting(false)
-      }
-    )
+    starting.run(() => startRun({ ...scope, limit: size }), {
+      onSuccess: ({ id }) => router.push(`/${scope.certSlug}/drill/${id}`),
+      staysPendingOnSuccess: true
+    })
   }
 
   return (
@@ -77,7 +69,7 @@ function DrillSetupForm({
 
       <Button
         className="mt-7"
-        disabled={isStarting}
+        disabled={starting.isPending}
         type="submit"
         variant="brand"
       >

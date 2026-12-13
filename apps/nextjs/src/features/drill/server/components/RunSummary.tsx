@@ -1,5 +1,5 @@
 import { MicroLabel } from '@/components/atoms'
-import type { RunOutcomes } from '@/features/drill/lib/summary'
+import type { RunOutcomes } from '@/features/drill/lib/runOutcomes'
 
 interface RunSummaryProps {
   headline: string

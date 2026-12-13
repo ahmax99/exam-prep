@@ -9,13 +9,14 @@ import {
   nextSelection,
   toAnswerResponse
 } from '@/features/drill/lib/answerInput'
+import { usePendingAction } from '@/hooks/usePendingAction'
 import type { QuestionType } from '@/lib/prisma'
 
-import { bindShortcuts, boundShortcuts } from '../../lib/shortcuts'
 import { useCardFocus } from '../hooks/useCardFocus'
 import type { QuestionState } from '../hooks/useDrillAnswers'
-import { useDrillKeys } from '../hooks/useDrillKeys'
 import { useDrillState } from '../hooks/useDrillState'
+import { useDrillShortcuts } from '../hooks/useShortcutKeys'
+import { finishRun } from '../lib/finishRun'
 import { buildLiveAnnouncement } from '../lib/verdictAnnouncement'
 
 import { DrillActionBar } from './DrillActionBar'
@@ -61,6 +62,17 @@ function DrillCard({
   const containerRef = useRef<HTMLElement>(null)
   const [isHelpOpen, setIsHelpOpen] = useState(false)
   const [isSkippedOpen, setIsSkippedOpen] = useState(false)
+  const finishing = usePendingAction()
+
+  // Ending is a POST so that merely opening a summary never closes a run.
+  const endRun = () =>
+    finishing.run(() => finishRun(runId), {
+      onSuccess: () => {
+        router.refresh()
+        router.push(`/${certSlug}/drill/${runId}/summary`)
+      },
+      staysPendingOnSuccess: true
+    })
 
   const {
     answers,
@@ -80,23 +92,12 @@ function DrillCard({
     startIndex,
     frontier,
     initialAnswers,
-    onFinish: () => {
-      router.refresh()
-      router.push(`/${certSlug}/drill/${runId}/summary`)
-    }
+    onFinish: endRun
   })
 
   const { currentIndex } = cursor
   const { selectedLetters, fillInValue, verdict, selfGradeOutcome } =
     questionState
-
-  const shortcuts = boundShortcuts({
-    optionLetters: activeOptionLetters,
-    isAnswered,
-    canGoPrevious,
-    isSelfGrading,
-    hasSkipped: skippedEntries.length > 0
-  })
 
   useCardFocus({ containerRef, question, verdict, selfGradeOutcome })
 
@@ -130,24 +131,27 @@ function DrillCard({
     cursor.jumpTo(index)
   }
 
-  useDrillKeys({
-    containerRef,
-    optionLetters: activeOptionLetters,
-    onLetter: toggle,
-
-    onBookmark: () => bookmarkToggleRef.current?.click(),
-    onHelp: () => setIsHelpOpen(true),
-    ...bindShortcuts(
-      { isAnswered, isBlocked, canGoPrevious },
-      {
-        goNext: cursor.goNext,
-        submit,
-        openSkippedList: () => setIsSkippedOpen(true),
-        goPrevious: cursor.goPrevious,
-        selfGrade: submitSelfGrade
-      }
-    )
-  })
+  const shortcuts = useDrillShortcuts(
+    {
+      optionLetters: activeOptionLetters,
+      isAnswered,
+      isBlocked,
+      canGoPrevious,
+      hasSkipped: skippedEntries.length > 0
+    },
+    {
+      toggleOption: toggle,
+      submit,
+      goNext: cursor.goNext,
+      goPrevious: cursor.goPrevious,
+      openSkippedList: () => setIsSkippedOpen(true),
+      // Through the toggle itself, so its optimistic state stays in sync.
+      bookmark: () => bookmarkToggleRef.current?.click(),
+      selfGrade: submitSelfGrade,
+      openHelp: () => setIsHelpOpen(true)
+    },
+    containerRef
+  )
 
   if (!question) return null
 
@@ -197,13 +201,15 @@ function DrillCard({
             shortcuts={shortcuts}
             onOpenChange={setIsHelpOpen}
           />
-          {/* Exit keeps the run open to resume; End run closes it on the summary. */}
-          <Link
-            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center px-2 text-sm transition-colors"
-            href={`/${certSlug}/drill/${runId}/summary`}
+          {/* Exit keeps the run open to resume; End run closes it. */}
+          <button
+            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center px-2 text-sm transition-colors disabled:opacity-50"
+            disabled={finishing.isPending}
+            type="button"
+            onClick={endRun}
           >
             End run
-          </Link>
+          </button>
           <Link
             className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center px-2 text-sm transition-colors"
             href={`/${certSlug}`}

@@ -1,5 +1,6 @@
+import { AnswerChip } from '@/features/drill/client/components/AnswerChip'
+import { ExplanationPanel } from '@/features/drill/client/components/ExplanationPanel'
 import { PromptMarkdown } from '@/features/drill/client/components/PromptMarkdown'
-import { cn } from '@/utils/mergeClass'
 
 interface MissDetail {
   id: string
@@ -31,23 +32,13 @@ interface MissReviewProps {
 
 interface AnswerRowProps {
   label: string
-  tone: 'yours' | 'correct'
   children: React.ReactNode
 }
 
-const AnswerRow = ({ label, tone, children }: Readonly<AnswerRowProps>) => (
+const AnswerRow = ({ label, children }: Readonly<AnswerRowProps>) => (
   <p className="flex items-baseline gap-2.5 text-sm">
     <span className="text-muted-foreground w-[104px] shrink-0">{label}</span>
-    <code
-      className={cn(
-        'rounded-[3px] px-1.5 py-0.5 font-mono text-xs tracking-[-0.04em]',
-        tone === 'yours'
-          ? 'bg-destructive-tint text-destructive-ink'
-          : 'bg-success-tint text-success-ink'
-      )}
-    >
-      {children}
-    </code>
+    {children}
   </p>
 )
 
@@ -74,29 +65,31 @@ function MissReview({ misses }: Readonly<MissReviewProps>) {
             <PromptMarkdown text={miss.prompt} />
           </p>
           <div className="mt-3 flex flex-col gap-1.5">
-            {miss.response === null ? (
-              <p className="flex items-baseline gap-2.5 text-sm">
-                <span className="text-muted-foreground w-[104px] shrink-0">
-                  Your answer
-                </span>
+            <AnswerRow label="Your answer">
+              {miss.response === null ? (
                 <span className="text-muted-foreground">
                   no answer recorded
                 </span>
-              </p>
-            ) : (
-              <AnswerRow label="Your answer" tone="yours">
-                {miss.options.length > 0
-                  ? withOptionText(miss.response.split(','), miss)
-                  : miss.response}
-              </AnswerRow>
-            )}
-            <AnswerRow label="Correct answer" tone="correct">
-              {miss.answerDisplay ?? withOptionText(miss.correctLetters, miss)}
+              ) : (
+                <AnswerChip tone="yours">
+                  {miss.options.length > 0
+                    ? withOptionText(miss.response.split(','), miss)
+                    : miss.response}
+                </AnswerChip>
+              )}
+            </AnswerRow>
+            <AnswerRow label="Correct answer">
+              <AnswerChip tone="correct">
+                {miss.answerDisplay ??
+                  withOptionText(miss.correctLetters, miss)}
+              </AnswerChip>
             </AnswerRow>
           </div>
-          <p className="bg-muted text-prose-foreground [&_code]:bg-secondary mt-3.5 max-w-[70ch] rounded-md px-4 py-3.5 text-sm leading-[1.65]">
-            <PromptMarkdown text={miss.explanation} />
-          </p>
+          <ExplanationPanel
+            className="mt-3.5 px-4 py-3.5"
+            explanation={miss.explanation}
+            isRegion={false}
+          />
         </article>
       ))}
     </section>

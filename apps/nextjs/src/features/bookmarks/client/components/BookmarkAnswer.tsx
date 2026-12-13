@@ -1,6 +1,8 @@
 import { ChevronDown } from 'lucide-react'
 
 import type { BookmarkListItem } from '@/features/bookmarks/server/api'
+import { AnswerChip } from '@/features/drill/client/components/AnswerChip'
+import { ExplanationPanel } from '@/features/drill/client/components/ExplanationPanel'
 import { PromptMarkdown } from '@/features/drill/client/components/PromptMarkdown'
 import { cn } from '@/utils/mergeClass'
 
@@ -69,16 +71,18 @@ function BookmarkAnswer({ item }: Readonly<BookmarkAnswerProps>) {
             <span className="text-muted-foreground shrink-0">
               Correct answer
             </span>
-            <span className="bg-success-tint text-success-ink min-w-0 rounded-[3px] px-1.5 py-0.5 font-mono text-xs tracking-[-0.04em] break-words">
+            <AnswerChip tone="correct">
               <PromptMarkdown
                 text={item.answerDisplay ?? item.correctLetters.join(', ')}
               />
-            </span>
+            </AnswerChip>
           </p>
         )}
-        <div className="bg-muted text-prose-foreground [&_code]:bg-secondary max-w-[70ch] rounded-md px-4 py-3.5 text-sm leading-[1.65]">
-          <PromptMarkdown text={item.explanation} />
-        </div>
+        <ExplanationPanel
+          className="mt-0 px-4 py-3.5"
+          explanation={item.explanation}
+          isRegion={false}
+        />
       </div>
     </details>
   )

@@ -1,14 +1,13 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import type { Ref } from 'react'
-import { useRef, useState } from 'react'
+import { type Ref, useState } from 'react'
 
 import { Bookmark } from 'lucide-react'
-import { toast } from 'sonner'
 
 import { removeBookmark } from '@/features/bookmarks/client/lib/removeBookmark'
 import { setBookmark } from '@/features/bookmarks/client/lib/setBookmark'
+import { usePendingAction } from '@/hooks/usePendingAction'
 import { cn } from '@/utils/mergeClass'
 
 interface BookmarkToggleProps {
@@ -27,31 +26,23 @@ function BookmarkToggle({
   const router = useRouter()
   const [isBookmarked, setIsBookmarked] = useState(initialBookmarked)
 
-  const isPendingRef = useRef(false)
+  const saving = usePendingAction()
 
+  // Optimistic: flip now, flip back if the request fails.
   const onClick = () => {
-    if (isPendingRef.current) return
-    isPendingRef.current = true
-
     const previous = isBookmarked
-    const next = !previous
-    setIsBookmarked(next)
-
-    const request = next
-      ? setBookmark({ questionId })
-      : removeBookmark(questionId)
-
-    request
-      .match(
-        () => router.refresh(),
-        (error) => {
-          setIsBookmarked(previous)
-          toast.error(error.message)
-        }
-      )
-      .finally(() => {
-        isPendingRef.current = false
-      })
+    saving.run(
+      () => {
+        setIsBookmarked(!previous)
+        return previous
+          ? removeBookmark(questionId)
+          : setBookmark({ questionId })
+      },
+      {
+        onSuccess: () => router.refresh(),
+        onFailure: () => setIsBookmarked(previous)
+      }
+    )
   }
 
   return (

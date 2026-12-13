@@ -32,7 +32,7 @@ export const buildVerdictAnnouncement = (
     case 'no-match':
       return "We couldn't automatically match your answer. Did you have it?"
     default:
-      return verdict satisfies never
+      return verdict.verdict satisfies never
   }
 }
 

@@ -2,15 +2,13 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { useRef } from 'react'
-
-import { toast } from 'sonner'
 
 import { Button, ShortcutHint } from '@/components/atoms'
 import { drillHref } from '@/features/drill/lib/drillHref'
 import type { RetryRunInput } from '@/features/drill/schemas/retryRun.schema'
+import { usePendingAction } from '@/hooks/usePendingAction'
 
-import { useSummaryKeys } from '../hooks/useSummaryKeys'
+import { useShortcutKeys } from '../hooks/useShortcutKeys'
 import { retryRun } from '../lib/startRun'
 
 interface SummaryActionsProps {
@@ -29,20 +27,13 @@ function SummaryActions({
 }: Readonly<SummaryActionsProps>) {
   const router = useRouter()
 
-  const isStartingRef = useRef(false)
+  const starting = usePendingAction()
 
-  const retry = (only: RetryRunInput['only']) => {
-    if (isStartingRef.current) return
-    isStartingRef.current = true
-    retryRun(runId, only)
-      .match(
-        (run) => router.push(`/${certSlug}/drill/${run.id}`),
-        (error) => toast.error(error.message)
-      )
-      .finally(() => {
-        isStartingRef.current = false
-      })
-  }
+  const retry = (only: RetryRunInput['only']) =>
+    starting.run(() => retryRun(runId, only), {
+      onSuccess: (run) => router.push(`/${certSlug}/drill/${run.id}`),
+      staysPendingOnSuccess: true
+    })
 
   const hasMisses = missedCount > 0
   const weakSpotsHref =
@@ -53,11 +44,26 @@ function SummaryActions({
           scopeValue: weakSpotsExamCode
         })
 
-  useSummaryKeys({
-    onRetry: () => retry('all'),
-    onRetryMissed: hasMisses ? () => retry('missed') : null,
-    onWeakSpots: weakSpotsHref ? () => router.push(weakSpotsHref) : null
-  })
+  useShortcutKeys([
+    {
+      keys: ['M'],
+      combo: 'M',
+      description: 'Retry the missed',
+      run: hasMisses ? () => retry('missed') : null
+    },
+    {
+      keys: ['R'],
+      combo: 'R',
+      description: 'Retry same set',
+      run: () => retry('all')
+    },
+    {
+      keys: ['W'],
+      combo: 'W',
+      description: 'All misses in the exam',
+      run: weakSpotsHref ? () => router.push(weakSpotsHref) : null
+    }
+  ])
 
   return (
     <div

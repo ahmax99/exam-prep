@@ -17,6 +17,7 @@ import {
   AlertDialogTrigger
 } from '@/components/molecules'
 import { deleteRun } from '@/features/drill/client/lib/deleteRun'
+import { usePendingAction } from '@/hooks/usePendingAction'
 
 interface DeleteRunButtonProps {
   runId: string
@@ -26,25 +27,17 @@ interface DeleteRunButtonProps {
 function DeleteRunButton({ runId, runLabel }: Readonly<DeleteRunButtonProps>) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
-  const [isDeleting, setIsDeleting] = useState(false)
+  const deleting = usePendingAction()
+  const isDeleting = deleting.isPending
 
-  const onConfirm = () => {
-    if (isDeleting) return
-    setIsDeleting(true)
-
-    deleteRun(runId)
-      .match(
-        () => {
-          setOpen(false)
-          router.refresh()
-          toast.success('Run deleted')
-        },
-        (error) => toast.error(error.message)
-      )
-      .finally(() => {
-        setIsDeleting(false)
-      })
-  }
+  const onConfirm = () =>
+    deleting.run(() => deleteRun(runId), {
+      onSuccess: () => {
+        setOpen(false)
+        router.refresh()
+        toast.success('Run deleted')
+      }
+    })
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>

@@ -1,4 +1,5 @@
 import 'server-only'
+import { inCertification } from '@/features/catalog/lib/inCertification'
 import { prisma, type QuestionType } from '@/lib/prisma'
 
 export interface QuestionMix {
@@ -13,7 +14,7 @@ export const getQuestionMix = async (
 ): Promise<QuestionMix> => {
   const groups = await prisma.question.groupBy({
     by: ['type'],
-    where: { exam: { code: examCode, certification: { slug: certSlug } } },
+    where: inCertification(certSlug, examCode),
     _count: { _all: true }
   })
 

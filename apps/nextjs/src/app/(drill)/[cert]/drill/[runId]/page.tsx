@@ -1,6 +1,7 @@
 import { notFound, redirect } from 'next/navigation'
 
 import { DrillCard } from '@/features/drill/client/components/DrillCard'
+import { planDrillSession } from '@/features/drill/lib/drillSession'
 import {
   drillRunSearchParamsSchema,
   idSchema
@@ -36,47 +37,11 @@ export default async function DrillRunPage({
     : undefined
 
   const { run, questions } = await orNotFound(getRun(parsedRunId.data))
-  const isAnswered = (question: (typeof questions)[number]) =>
-    question.earlierAnswer !== null
-
-  // A finished run is reopened only to answer its skips, so queue just those.
-  const isSkippedReview = run.finishedAt !== null
-  const queue = isSkippedReview
-    ? questions.filter((question) => !isAnswered(question))
-    : questions
-
-  const requestedIndex = queue.findIndex(
-    (question) => question.id === requestedQuestionId && !isAnswered(question)
-  )
-  const startIndex =
-    requestedIndex === -1
-      ? queue.findIndex((question) => !isAnswered(question))
-      : requestedIndex
-
-  if (startIndex === -1) redirect(`/${cert}/drill/${runId}/summary`)
-
-  const lastAnsweredIndex = queue.reduce(
-    (last, question, index) => (isAnswered(question) ? index : last),
-    -1
-  )
-  const frontier = isSkippedReview ? 0 : lastAnsweredIndex + 1
-
-  const initialAnswers = Object.fromEntries(
-    queue.flatMap((question) =>
-      question.earlierAnswer ? [[question.id, question.earlierAnswer]] : []
-    )
-  )
-
-  const drillQuestions = queue.map((question) => ({
-    id: question.id,
-    objective: question.objective,
-    topic: question.topic,
-    type: question.type,
-    prompt: question.prompt,
-    options: question.options,
-    timesSeen: question.progress?.timesSeen ?? 0,
-    isBookmarked: question.bookmark !== null
-  }))
+  const session = planDrillSession(questions, {
+    isFinished: run.finishedAt !== null,
+    requestedId: requestedQuestionId
+  })
+  if (!session) redirect(`/${cert}/drill/${runId}/summary`)
 
   return (
     <main
@@ -87,12 +52,14 @@ export default async function DrillRunPage({
     >
       <div className="mx-auto w-full max-w-[1072px]">
         <DrillCard
-          initialAnswers={initialAnswers}
           certSlug={cert}
-          frontier={frontier}
-          questions={drillQuestions}
+          frontier={session.frontier}
+          initialAnswers={session.initialAnswers}
+          questions={session.queue.map(
+            ({ earlierAnswer: _earlierAnswer, ...question }) => question
+          )}
           runId={runId}
-          startIndex={startIndex}
+          startIndex={session.startIndex}
         />
       </div>
     </main>

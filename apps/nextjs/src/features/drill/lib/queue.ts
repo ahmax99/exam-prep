@@ -1,70 +1,40 @@
+import { inCertification } from '@/features/catalog/lib/inCertification'
 import type { StartRunInput } from '@/features/drill/schemas/startRun.schema'
-import { AppError } from '@/features/error/lib/AppError'
 import type { MasteryState, Prisma } from '@/lib/prisma'
 
 import { shuffle } from './shuffle'
 
 type ScopeInput = Pick<StartRunInput, 'scopeKind' | 'scopeValue' | 'certSlug'>
 
-const requireScopeValue = (scopeKind: string, scopeValue: string): string => {
-  if (scopeValue.length === 0)
-    throw new AppError(
-      'BAD_REQUEST',
-      `scopeValue is required for scopeKind "${scopeKind}"`
-    )
-  return scopeValue
-}
-
-const SCOPE_WHERE_BUILDERS: Record<
+// startRunSchema guarantees a scopeValue for every kind that reads one.
+const SCOPE_FILTERS: Record<
   StartRunInput['scopeKind'],
   (scopeValue: string, certSlug: string) => Prisma.QuestionWhereInput
 > = {
-  CERT: (_scopeValue, certSlug) => ({
-    exam: { certification: { slug: certSlug } }
+  CERT: (_scopeValue, certSlug) => inCertification(certSlug),
+  EXAM: (examCode, certSlug) => inCertification(certSlug, examCode),
+  TOPIC: (topic, certSlug) => ({ ...inCertification(certSlug), topic }),
+  OBJECTIVE: (objective, certSlug) => ({
+    ...inCertification(certSlug),
+    objective
   }),
-  EXAM: (scopeValue, certSlug) => ({
-    exam: {
-      code: requireScopeValue('EXAM', scopeValue),
-      certification: { slug: certSlug }
-    }
+  // MISSED, SHAKY and UNSEEN are per exam so a drill never mixes two exams.
+  MISSED: (examCode, certSlug) => ({
+    ...inCertification(certSlug, examCode),
+    progress: { state: 'WRONG' }
   }),
-  TOPIC: (scopeValue, certSlug) => ({
-    topic: requireScopeValue('TOPIC', scopeValue),
-    exam: { certification: { slug: certSlug } }
+  SHAKY: (examCode, certSlug) => ({
+    ...inCertification(certSlug, examCode),
+    progress: { state: 'SHAKY' }
   }),
-  OBJECTIVE: (scopeValue, certSlug) => ({
-    objective: requireScopeValue('OBJECTIVE', scopeValue),
-    exam: { certification: { slug: certSlug } }
-  }),
-  // MISSED and UNSEEN are per exam so a drill never mixes two exams.
-  MISSED: (scopeValue, certSlug) => ({
-    progress: { state: 'WRONG' },
-    exam: {
-      code: requireScopeValue('MISSED', scopeValue),
-      certification: { slug: certSlug }
-    }
-  }),
-  SHAKY: (scopeValue, certSlug) => ({
-    progress: { state: 'SHAKY' },
-    exam: {
-      code: requireScopeValue('SHAKY', scopeValue),
-      certification: { slug: certSlug }
-    }
-  }),
-  UNSEEN: (scopeValue, certSlug) => ({
-    progress: { is: null },
-    exam: {
-      code: requireScopeValue('UNSEEN', scopeValue),
-      certification: { slug: certSlug }
-    }
+  UNSEEN: (examCode, certSlug) => ({
+    ...inCertification(certSlug, examCode),
+    progress: { is: null }
   }),
   // An empty scopeValue means bookmarks across every exam in the cert.
-  BOOKMARKS: (scopeValue, certSlug) => ({
-    bookmark: { isNot: null },
-    exam: {
-      ...(scopeValue.length > 0 && { code: scopeValue }),
-      certification: { slug: certSlug }
-    }
+  BOOKMARKS: (examCode, certSlug) => ({
+    ...inCertification(certSlug, examCode || undefined),
+    bookmark: { isNot: null }
   })
 }
 
@@ -73,7 +43,7 @@ export const buildScopeWhere = ({
   scopeValue,
   certSlug
 }: ScopeInput): Prisma.QuestionWhereInput =>
-  SCOPE_WHERE_BUILDERS[scopeKind](scopeValue, certSlug)
+  SCOPE_FILTERS[scopeKind](scopeValue, certSlug)
 
 export interface QueueCandidate {
   id: string

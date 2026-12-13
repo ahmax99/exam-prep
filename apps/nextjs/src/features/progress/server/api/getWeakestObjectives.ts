@@ -1,7 +1,9 @@
 import 'server-only'
+import { inCertification } from '@/features/catalog/lib/inCertification'
 import { WEAKEST_OBJECTIVES_LIMIT } from '@/features/progress/constants'
-import { groupBy, tallyMastery } from '@/features/progress/lib/mastery'
+import { tallyMastery } from '@/features/progress/lib/mastery'
 import { prisma } from '@/lib/prisma'
+import { groupBy } from '@/utils/groupBy'
 import { toPercent } from '@/utils/toPercent'
 
 export interface WeakestObjective {
@@ -19,12 +21,7 @@ export const getWeakestObjectives = async (
   limit: number = WEAKEST_OBJECTIVES_LIMIT
 ): Promise<WeakestObjective[]> => {
   const questions = await prisma.question.findMany({
-    where: {
-      exam: {
-        certification: { slug: certSlug },
-        ...(examCode !== undefined && { code: examCode })
-      }
-    },
+    where: inCertification(certSlug, examCode),
     select: {
       objective: true,
       topic: true,
@@ -35,7 +32,7 @@ export const getWeakestObjectives = async (
   return groupBy(questions, ({ topic, objective }) =>
     JSON.stringify([topic, objective])
   )
-    .map((group) => {
+    .map(([, group]) => {
       const { mastered, total } = tallyMastery(group)
       return {
         objective: group[0]?.objective ?? '',

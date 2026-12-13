@@ -1,13 +1,12 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useRef } from 'react'
 
 import { ArrowRight } from 'lucide-react'
-import { toast } from 'sonner'
 
 import { Button } from '@/components/atoms'
 import { startRun } from '@/features/drill/client/lib/startRun'
+import { usePendingAction } from '@/hooks/usePendingAction'
 
 interface DrillBookmarksButtonProps {
   certSlug: string
@@ -22,33 +21,30 @@ function DrillBookmarksButton({
   examCode = ''
 }: Readonly<DrillBookmarksButtonProps>) {
   const router = useRouter()
-  const isPendingRef = useRef(false)
+  const starting = usePendingAction()
 
   if (count === 0) return null
 
-  const onClick = () => {
-    if (isPendingRef.current) return
-    isPendingRef.current = true
-
-    startRun({
-      scopeKind: 'BOOKMARKS',
-      scopeValue: examCode,
-      certSlug,
-      limit: count
-    })
-      .match(
-        ({ id }) => router.push(`/${certSlug}/drill/${id}`),
-        (error) => toast.error(error.message)
-      )
-      .finally(() => {
-        isPendingRef.current = false
-      })
-  }
+  const onClick = () =>
+    starting.run(
+      () =>
+        startRun({
+          scopeKind: 'BOOKMARKS',
+          scopeValue: examCode,
+          certSlug,
+          limit: count
+        }),
+      {
+        onSuccess: ({ id }) => router.push(`/${certSlug}/drill/${id}`),
+        staysPendingOnSuccess: true
+      }
+    )
 
   return (
     <Button
       className="w-full lg:w-fit"
       data-slot="drill-all-bookmarks"
+      disabled={starting.isPending}
       variant="brand"
       onClick={onClick}
     >

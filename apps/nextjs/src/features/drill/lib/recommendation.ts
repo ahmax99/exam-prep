@@ -20,40 +20,50 @@ interface ExamCounts {
   total: number
 }
 
-// Misses, shaky and new questions are recommended one exam at a time, in the order
-// given, so a recommended drill never mixes two exams.
+type FocusCount = 'missed' | 'shaky' | 'unseen'
+
+// Tried in this order: misses, then shaky, then new questions.
+const FOCUS_SCOPES: {
+  scopeKind: RecommendedScopeKind
+  count: FocusCount
+  headline: (examCode: string) => string
+}[] = [
+  {
+    scopeKind: 'MISSED',
+    count: 'missed',
+    headline: (code) => `Start with what you missed in exam ${code}`
+  },
+  // One correct answer isn't mastery: review before covering new ground.
+  {
+    scopeKind: 'SHAKY',
+    count: 'shaky',
+    headline: (code) =>
+      `Firm up what you've got right only once in exam ${code}`
+  },
+  {
+    scopeKind: 'UNSEEN',
+    count: 'unseen',
+    headline: (code) => `Cover new ground in exam ${code}`
+  }
+]
+
+// Focus scopes are recommended one exam at a time, in the order given, so a
+// recommended drill never mixes two exams.
 export const recommendDrill = (input: {
   certSlug: string
   questionCount: number
   exams: ExamCounts[]
 }): DrillRecommendation => {
-  const withMisses = input.exams.find((exam) => exam.missed > 0)
-  if (withMisses)
-    return {
-      scopeKind: 'MISSED',
-      scopeValue: withMisses.code,
-      available: withMisses.missed,
-      headline: `Start with what you missed in exam ${withMisses.code}`
-    }
-
-  // One correct answer isn't mastery: review before covering new ground.
-  const withShaky = input.exams.find((exam) => exam.shaky > 0)
-  if (withShaky)
-    return {
-      scopeKind: 'SHAKY',
-      scopeValue: withShaky.code,
-      available: withShaky.shaky,
-      headline: `Firm up what you've got right only once in exam ${withShaky.code}`
-    }
-
-  const withUnseen = input.exams.find((exam) => exam.unseen > 0)
-  if (withUnseen)
-    return {
-      scopeKind: 'UNSEEN',
-      scopeValue: withUnseen.code,
-      available: withUnseen.unseen,
-      headline: `Cover new ground in exam ${withUnseen.code}`
-    }
+  for (const focus of FOCUS_SCOPES) {
+    const exam = input.exams.find((candidate) => candidate[focus.count] > 0)
+    if (exam)
+      return {
+        scopeKind: focus.scopeKind,
+        scopeValue: exam.code,
+        available: exam[focus.count],
+        headline: focus.headline(exam.code)
+      }
+  }
 
   const [onlyExam] = input.exams
   if (onlyExam && input.exams.length === 1)

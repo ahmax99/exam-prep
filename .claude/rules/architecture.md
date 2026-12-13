@@ -26,7 +26,9 @@ Next.js App Router. Browser code never talks to Postgres or S3 directly — it r
 - `client/` — `'use client'` components, hooks, and client-side API callers.
 - `schemas/` — Zod; `lib/`, `utils/`, `constants/`, `providers/`.
 
-The eight features today: **drill** (the queue builder, the grader, the mastery transition, the card — by far the largest module in the app), **progress** (mastery roll-ups per certification and per objective), **catalog** (certifications, exams, topics), **bookmarks**, **media** (a read-only S3 image proxy — nothing uploads), **error**, **metadata** (page titles) and **theme**. Pure decision logic that neither layer owns — queue ordering, grading, the mastery state machine — lives in `drill/lib/` as plain functions, not in `server/api`.
+Client hooks used by more than one feature live in `src/hooks/` (e.g. `usePendingAction`, the one-request-at-a-time guard every client mutation uses).
+
+The eight features today: **drill** (the queue builder, the grader, the mastery transition, the card — by far the largest module in the app), **progress** (mastery roll-ups per certification and per objective), **catalog** (certifications, exams, topics), **bookmarks**, **media** (a read-only S3 image proxy — nothing uploads), **error**, **metadata** (page titles) and **theme**. Pure decision logic that neither layer owns — queue ordering, grading, the mastery state machine, where a session resumes (`drillSession.ts`), the keyboard shortcut table (`shortcuts.ts`) — lives in `drill/lib/` as plain functions, not in `server/api` or a page. Ending a run is an explicit `POST /api/drill/runs/[runId]/finish`; rendering a run summary never writes.
 
 **Component system** (`src/components/`): Atomic-design layers for cross-feature shared UI:
 

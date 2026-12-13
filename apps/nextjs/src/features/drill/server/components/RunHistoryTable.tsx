@@ -1,4 +1,7 @@
-import { runDateFormatter, type HistoryRow } from '@/features/drill/lib/summary'
+import {
+  runDateFormatter,
+  type HistoryRow
+} from '@/features/drill/lib/runHistory'
 import { cn } from '@/utils/mergeClass'
 
 import { historyDeltaVariants } from './RunHistoryTable.variants'

@@ -1,7 +1,6 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
 
 import { Bookmark } from 'lucide-react'
 import { toast } from 'sonner'
@@ -13,6 +12,7 @@ import { setBookmark } from '@/features/bookmarks/client/lib/setBookmark'
 import type { BookmarkListItem } from '@/features/bookmarks/server/api'
 import { PromptMarkdown } from '@/features/drill/client/components/PromptMarkdown'
 import { QUESTION_TYPE_LABELS } from '@/features/drill/constants'
+import { usePendingAction } from '@/hooks/usePendingAction'
 
 interface BookmarkRowProps {
   item: BookmarkListItem
@@ -20,7 +20,7 @@ interface BookmarkRowProps {
 
 function BookmarkRow({ item }: Readonly<BookmarkRowProps>) {
   const router = useRouter()
-  const [isRemoving, setIsRemoving] = useState(false)
+  const removing = usePendingAction()
 
   const undoRemove = () => {
     setBookmark({ questionId: item.questionId, note: item.note }).match(
@@ -29,24 +29,15 @@ function BookmarkRow({ item }: Readonly<BookmarkRowProps>) {
     )
   }
 
-  const onRemove = () => {
-    if (isRemoving) return
-    setIsRemoving(true)
-
-    removeBookmark(item.questionId)
-      .match(
-        () => {
-          router.refresh()
-          toast.success('Bookmark removed', {
-            action: { label: 'Undo', onClick: undoRemove }
-          })
-        },
-        (error) => toast.error(error.message)
-      )
-      .finally(() => {
-        setIsRemoving(false)
-      })
-  }
+  const onRemove = () =>
+    removing.run(() => removeBookmark(item.questionId), {
+      onSuccess: () => {
+        router.refresh()
+        toast.success('Bookmark removed', {
+          action: { label: 'Undo', onClick: undoRemove }
+        })
+      }
+    })
 
   return (
     <li
@@ -83,7 +74,7 @@ function BookmarkRow({ item }: Readonly<BookmarkRowProps>) {
       <button
         aria-label="Remove bookmark"
         className="text-brand hover:text-muted-foreground inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-[4px] transition-colors disabled:opacity-50"
-        disabled={isRemoving}
+        disabled={removing.isPending}
         type="button"
         onClick={onRemove}
       >
