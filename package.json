@@ -38,11 +38,11 @@
     "effect": "^3.22.1",
     "fast-uri": "^3.1.7",
     "lodash": "^4.18.1",
-    "mysql2": "^3.24.3",
-    "postcss": "^8.5.32"
+    "mysql2": "^3.26.6",
+    "postcss": "^8.5.35"
   },
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "bun@1.4.4"
+  "packageManager": "bun@1.4.5"
 }
