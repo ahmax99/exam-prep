@@ -14,6 +14,16 @@ import { getDashboard, type ExamMastery } from '@/features/progress/server/api'
 
 export const dynamic = 'force-dynamic'
 
+// Counts take the mastery-state verdict colour (DESIGN.md, Tier 3).
+const SCOPE_TONES: Record<
+  'MISSED' | 'SHAKY' | 'UNSEEN',
+  AppSidebarPracticeItem['tone']
+> = {
+  MISSED: 'destructive',
+  SHAKY: 'warning',
+  UNSEEN: undefined
+}
+
 export default async function PublicLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
@@ -34,10 +44,10 @@ export default async function PublicLayout({
   const runsHref = primaryCertSlug ? `/${primaryCertSlug}/runs` : null
   const sidebarOpen = cookieStore.get('sidebar_state')?.value !== 'false'
 
-  // One row per exam, so a Missed or Never seen drill never mixes exams.
+  // One row per exam, so a Missed, Shaky or Never seen drill never mixes exams.
   const examItems = (
     label: string,
-    scopeKind: 'MISSED' | 'UNSEEN',
+    scopeKind: 'MISSED' | 'SHAKY' | 'UNSEEN',
     countOf: (exam: ExamMastery) => number
   ): AppSidebarPracticeItem[] => {
     const exams = primaryMastery?.exams ?? []
@@ -49,7 +59,7 @@ export default async function PublicLayout({
             scopeKind,
             scopeValue: exam.code
           }),
-          tone: scopeKind === 'MISSED' ? 'destructive' : undefined
+          tone: SCOPE_TONES[scopeKind]
         }))
       : []
   }
@@ -57,6 +67,7 @@ export default async function PublicLayout({
   const practiceItems: AppSidebarPracticeItem[] = primaryCertSlug
     ? [
         ...examItems('Missed', 'MISSED', (exam) => exam.missed),
+        ...examItems('Shaky', 'SHAKY', (exam) => exam.shaky),
         ...examItems('Never seen', 'UNSEEN', (exam) => exam.unseen),
         { label: 'Bookmarked', count: bookmarkCount, href: savedHref! },
         { label: 'Past runs', count: null, href: runsHref! }

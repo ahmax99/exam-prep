@@ -53,7 +53,7 @@ const RecommendedDrill = ({
             {recommendation.available}
           </span>
           <span className="text-sm">
-            {recommendation.available === 1 ? 'question' : 'questions'} queued
+            {recommendation.available === 1 ? 'question' : 'questions'} waiting
           </span>
         </p>
 

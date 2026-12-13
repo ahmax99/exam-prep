@@ -2,6 +2,8 @@ import type { StartRunInput } from '@/features/drill/schemas/startRun.schema'
 import { AppError } from '@/features/error/lib/AppError'
 import type { MasteryState, Prisma } from '@/lib/prisma'
 
+import { shuffle } from './shuffle'
+
 type ScopeInput = Pick<StartRunInput, 'scopeKind' | 'scopeValue' | 'certSlug'>
 
 const requireScopeValue = (scopeKind: string, scopeValue: string): string => {
@@ -42,6 +44,13 @@ const SCOPE_WHERE_BUILDERS: Record<
       certification: { slug: certSlug }
     }
   }),
+  SHAKY: (scopeValue, certSlug) => ({
+    progress: { state: 'SHAKY' },
+    exam: {
+      code: requireScopeValue('SHAKY', scopeValue),
+      certification: { slug: certSlug }
+    }
+  }),
   UNSEEN: (scopeValue, certSlug) => ({
     progress: { is: null },
     exam: {
@@ -71,18 +80,22 @@ export interface QueueCandidate {
   progress: { state: MasteryState } | null
 }
 
+// Weakest first (wrong, unseen, shaky, then mastered), shuffled within each
+// band so a repeated drill never replays the bank's order.
 export const orderQueue = (
   candidates: QueueCandidate[],
-  limit: number
+  limit: number,
+  random: () => number = Math.random
 ): string[] => {
-  const wrong = candidates.filter((c) => c.progress?.state === 'WRONG')
-  const unseen = candidates.filter((c) => c.progress === null)
-  const shaky = candidates.filter((c) => c.progress?.state === 'SHAKY')
-  const mastered = candidates.filter((c) => c.progress?.state === 'MASTERED')
+  const band = (state: MasteryState | null) =>
+    shuffle(
+      candidates.filter((c) => (c.progress?.state ?? null) === state),
+      random
+    )
 
-  const preferred = [...wrong, ...unseen, ...shaky]
+  const preferred = [...band('WRONG'), ...band(null), ...band('SHAKY')]
   const ordered =
-    preferred.length >= limit ? preferred : [...preferred, ...mastered]
+    preferred.length >= limit ? preferred : [...preferred, ...band('MASTERED')]
 
   return ordered.slice(0, limit).map((candidate) => candidate.id)
 }

@@ -6,6 +6,7 @@ import { isTextEntryTarget } from '@/features/drill/client/lib/isTextEntryTarget
 
 interface SummaryKeyHandlers {
   onRetry: () => void
+  onRetryMissed: (() => void) | null
   onWeakSpots: (() => void) | null
 }
 
@@ -31,6 +32,9 @@ export const useSummaryKeys = (handlers: SummaryKeyHandlers) => {
       if (letter === 'R') {
         event.preventDefault()
         current.onRetry()
+      } else if (letter === 'M' && current.onRetryMissed) {
+        event.preventDefault()
+        current.onRetryMissed()
       } else if (letter === 'W' && current.onWeakSpots) {
         event.preventDefault()
         current.onWeakSpots()

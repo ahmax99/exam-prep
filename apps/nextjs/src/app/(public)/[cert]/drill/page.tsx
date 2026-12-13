@@ -1,13 +1,16 @@
 import Link from 'next/link'
-import { notFound, redirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 
 import { ArrowLeft } from 'lucide-react'
 
 import { Button } from '@/components/atoms'
 import { PageTemplate } from '@/components/layout'
 import { requireCertification } from '@/features/catalog/server/api'
+import { defaultSessionSize } from '@/features/drill/lib/sessionSize'
+import { describeScope } from '@/features/drill/lib/summary'
 import { drillLauncherParamsSchema } from '@/features/drill/schemas/drillLauncherParams.schema'
-import { startOrResumeRun, startRun } from '@/features/drill/server/api'
+import { getDrillSetup } from '@/features/drill/server/api'
+import { DrillSetup } from '@/features/drill/server/components/DrillSetup'
 import { catchAsyncError } from '@/features/error/utils/catchError'
 import { generatePageMetadata } from '@/features/metadata/utils/generatePageMetadata'
 
@@ -15,8 +18,8 @@ export const dynamic = 'force-dynamic'
 
 export const generateMetadata = () =>
   generatePageMetadata({
-    title: 'Starting drill',
-    description: 'Builds a question queue for the selected scope.'
+    title: 'Start a drill',
+    description: 'Pick a session size, or resume an unfinished run.'
   })
 
 interface DrillLauncherPageProps {
@@ -51,21 +54,36 @@ export default async function DrillLauncherPage({
   params,
   searchParams
 }: Readonly<DrillLauncherPageProps>) {
-  const { slug: cert } = await requireCertification((await params).cert)
+  const certification = await requireCertification((await params).cert)
+  const cert = certification.slug
 
   const parsedScope = drillLauncherParamsSchema.safeParse(await searchParams)
   if (!parsedScope.success) notFound()
 
-  const { fresh, ...scope } = parsedScope.data
-  const enterRun = fresh ? startRun : startOrResumeRun
-  const runResult = await catchAsyncError(
-    enterRun({ ...scope, certSlug: cert })
+  const { limit, ...scope } = parsedScope.data
+  const setupResult = await catchAsyncError(
+    getDrillSetup({ ...scope, certSlug: cert })
   )
-  if (runResult.isErr()) {
-    if (runResult.error.code === 'BAD_REQUEST') notFound()
-    if (runResult.error.code === 'NOT_FOUND') return emptyScope(cert)
-    throw runResult.error
+  if (setupResult.isErr()) {
+    if (setupResult.error.code === 'BAD_REQUEST') notFound()
+    throw setupResult.error
   }
 
-  redirect(`/${cert}/drill/${runResult.value.id}`)
+  const { available, resumable } = setupResult.value
+  if (available === 0) return emptyScope(cert)
+
+  return (
+    <PageTemplate
+      back={{ href: `/${cert}`, label: `Back to ${certification.name}` }}
+    >
+      <DrillSetup
+        available={available}
+        certSlug={cert}
+        description={describeScope(scope.scopeKind, scope.scopeValue, cert)}
+        initialSize={defaultSessionSize(available, limit)}
+        resumable={resumable}
+        scope={{ ...scope, certSlug: cert }}
+      />
+    </PageTemplate>
+  )
 }

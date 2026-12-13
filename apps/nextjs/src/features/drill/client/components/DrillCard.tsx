@@ -13,6 +13,7 @@ import type { QuestionType } from '@/lib/prisma'
 
 import { bindShortcuts, boundShortcuts } from '../../lib/shortcuts'
 import { useCardFocus } from '../hooks/useCardFocus'
+import type { QuestionState } from '../hooks/useDrillAnswers'
 import { useDrillKeys } from '../hooks/useDrillKeys'
 import { useDrillState } from '../hooks/useDrillState'
 import { buildLiveAnnouncement } from '../lib/verdictAnnouncement'
@@ -44,7 +45,7 @@ interface DrillCardProps {
   questions: DrillQuestion[]
   startIndex: number
   frontier: number
-  answeredQuestionIds: string[]
+  initialAnswers: Record<string, QuestionState>
 }
 
 function DrillCard({
@@ -53,7 +54,7 @@ function DrillCard({
   questions,
   startIndex,
   frontier,
-  answeredQuestionIds
+  initialAnswers
 }: Readonly<DrillCardProps>) {
   const router = useRouter()
   const bookmarkToggleRef = useRef<HTMLButtonElement>(null)
@@ -68,7 +69,6 @@ function DrillCard({
     question,
     questionState,
     isAnswered,
-    isAnsweredWithoutDetail,
     isBlocked,
     isSelfGrading,
     canGoPrevious,
@@ -79,7 +79,7 @@ function DrillCard({
     questions,
     startIndex,
     frontier,
-    answeredQuestionIds,
+    initialAnswers,
     onFinish: () => {
       router.refresh()
       router.push(`/${certSlug}/drill/${runId}/summary`)
@@ -121,7 +121,7 @@ function DrillCard({
 
   const submitSelfGrade = (hadIt: boolean) => {
     if (!question || !isBlocked) return
-    submissions.runSelfGrade(question.id, hadIt)
+    submissions.runSelfGrade(question.id, hadIt, fillInValue)
   }
 
   const jumpTo = (index: number) => {
@@ -197,6 +197,13 @@ function DrillCard({
             shortcuts={shortcuts}
             onOpenChange={setIsHelpOpen}
           />
+          {/* Exit keeps the run open to resume; End run closes it on the summary. */}
+          <Link
+            className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center px-2 text-sm transition-colors"
+            href={`/${certSlug}/drill/${runId}/summary`}
+          >
+            End run
+          </Link>
           <Link
             className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center px-2 text-sm transition-colors"
             href={`/${certSlug}`}
@@ -220,20 +227,9 @@ function DrillCard({
             <PromptMarkdown text={question.prompt} />
           </p>
 
-          {isAnsweredWithoutDetail && (
-            <p
-              className="text-muted-foreground my-4 text-sm"
-              data-slot="drill-earlier-answer"
-            >
-              You answered this earlier in this run. Your answer isn&apos;t
-              shown here.
-            </p>
-          )}
-
           <DrillAnswerArea
             fillInValue={fillInValue}
             isAnswered={isAnswered}
-            isAnsweredWithoutDetail={isAnsweredWithoutDetail}
             options={question.options}
             questionId={question.id}
             selectedLetters={selectedLetters}

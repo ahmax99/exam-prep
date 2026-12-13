@@ -65,6 +65,7 @@ export default async function RunSummaryPage({
       <RunSummary headline={headline} outcomes={summary.outcomes}>
         <SummaryActions
           certSlug={cert}
+          missedCount={summary.misses.length}
           runId={runId}
           weakSpotsExamCode={weakSpotsExamCode(summary.misses)}
         />

@@ -15,7 +15,6 @@ interface DrillAnswerAreaProps {
   fillInValue: string
   verdict: AnswerVerdict | null
   isAnswered: boolean
-  isAnsweredWithoutDetail: boolean
   onToggle: (letter: string) => void
   onFillInChange: (value: string) => void
   onSubmit: () => void
@@ -29,13 +28,11 @@ function DrillAnswerArea({
   fillInValue,
   verdict,
   isAnswered,
-  isAnsweredWithoutDetail,
   onToggle,
   onFillInChange,
   onSubmit
 }: Readonly<DrillAnswerAreaProps>) {
   if (type === 'FILL_IN') {
-    if (isAnsweredWithoutDetail) return null
     return (
       <FillInField
         key={questionId}

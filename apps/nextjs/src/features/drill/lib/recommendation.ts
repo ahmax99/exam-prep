@@ -2,7 +2,7 @@ import type { StartRunInput } from '@/features/drill/schemas/startRun.schema'
 
 type RecommendedScopeKind = Extract<
   StartRunInput['scopeKind'],
-  'MISSED' | 'UNSEEN' | 'EXAM' | 'CERT'
+  'MISSED' | 'SHAKY' | 'UNSEEN' | 'EXAM' | 'CERT'
 >
 
 export interface DrillRecommendation {
@@ -15,11 +15,12 @@ export interface DrillRecommendation {
 interface ExamCounts {
   code: string
   missed: number
+  shaky: number
   unseen: number
   total: number
 }
 
-// Misses and new questions are recommended one exam at a time, in the order
+// Misses, shaky and new questions are recommended one exam at a time, in the order
 // given, so a recommended drill never mixes two exams.
 export const recommendDrill = (input: {
   certSlug: string
@@ -33,6 +34,16 @@ export const recommendDrill = (input: {
       scopeValue: withMisses.code,
       available: withMisses.missed,
       headline: `Start with what you missed in exam ${withMisses.code}`
+    }
+
+  // One correct answer isn't mastery: review before covering new ground.
+  const withShaky = input.exams.find((exam) => exam.shaky > 0)
+  if (withShaky)
+    return {
+      scopeKind: 'SHAKY',
+      scopeValue: withShaky.code,
+      available: withShaky.shaky,
+      headline: `Firm up what you've got right only once in exam ${withShaky.code}`
     }
 
   const withUnseen = input.exams.find((exam) => exam.unseen > 0)

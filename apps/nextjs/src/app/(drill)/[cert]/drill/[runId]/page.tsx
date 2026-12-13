@@ -35,34 +35,37 @@ export default async function DrillRunPage({
     ? parsedSearch.data.q
     : undefined
 
-  const { run, questions, answeredQuestionIds } = await orNotFound(
-    getRun(parsedRunId.data)
-  )
-  const answered = new Set(answeredQuestionIds)
+  const { run, questions } = await orNotFound(getRun(parsedRunId.data))
+  const isAnswered = (question: (typeof questions)[number]) =>
+    question.earlierAnswer !== null
 
   // A finished run is reopened only to answer its skips, so queue just those.
   const isSkippedReview = run.finishedAt !== null
   const queue = isSkippedReview
-    ? questions.filter((question) => !answered.has(question.id))
+    ? questions.filter((question) => !isAnswered(question))
     : questions
-  const queueAnsweredIds = isSkippedReview ? [] : answeredQuestionIds
 
   const requestedIndex = queue.findIndex(
-    (question) =>
-      question.id === requestedQuestionId && !answered.has(question.id)
+    (question) => question.id === requestedQuestionId && !isAnswered(question)
   )
   const startIndex =
     requestedIndex === -1
-      ? queue.findIndex((question) => !answered.has(question.id))
+      ? queue.findIndex((question) => !isAnswered(question))
       : requestedIndex
 
   if (startIndex === -1) redirect(`/${cert}/drill/${runId}/summary`)
 
   const lastAnsweredIndex = queue.reduce(
-    (last, question, index) => (answered.has(question.id) ? index : last),
+    (last, question, index) => (isAnswered(question) ? index : last),
     -1
   )
   const frontier = isSkippedReview ? 0 : lastAnsweredIndex + 1
+
+  const initialAnswers = Object.fromEntries(
+    queue.flatMap((question) =>
+      question.earlierAnswer ? [[question.id, question.earlierAnswer]] : []
+    )
+  )
 
   const drillQuestions = queue.map((question) => ({
     id: question.id,
@@ -84,7 +87,7 @@ export default async function DrillRunPage({
     >
       <div className="mx-auto w-full max-w-[1072px]">
         <DrillCard
-          answeredQuestionIds={queueAnsweredIds}
+          initialAnswers={initialAnswers}
           certSlug={cert}
           frontier={frontier}
           questions={drillQuestions}

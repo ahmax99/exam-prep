@@ -2,8 +2,14 @@ import 'server-only'
 import { RUN_HISTORY_LIMIT } from '@/features/drill/constants'
 import { grade, type Verdict } from '@/features/drill/lib/grade'
 import { nextMastery } from '@/features/drill/lib/mastery'
+import {
+  canShuffleOptions,
+  optionShuffle
+} from '@/features/drill/lib/optionShuffle'
 import { orderByIds } from '@/features/drill/lib/orderByIds'
 import { buildScopeWhere, orderQueue } from '@/features/drill/lib/queue'
+import { restoreAnswer } from '@/features/drill/lib/restoreAnswer'
+import { shuffle } from '@/features/drill/lib/shuffle'
 import {
   type AttemptOutcome,
   summarizeOutcomes
@@ -12,7 +18,7 @@ import type { SelfGradeInput } from '@/features/drill/schemas/selfGrade.schema'
 import type { StartRunInput } from '@/features/drill/schemas/startRun.schema'
 import type { SubmitAnswerInput } from '@/features/drill/schemas/submitAnswer.schema'
 import { AppError } from '@/features/error/lib/AppError'
-import { prisma, type ScopeKind } from '@/lib/prisma'
+import { prisma, type QuestionType, type ScopeKind } from '@/lib/prisma'
 
 const runHeaderSelect = {
   id: true,
@@ -21,6 +27,21 @@ const runHeaderSelect = {
   startedAt: true,
   finishedAt: true
 } as const
+
+interface ShufflableQuestion {
+  id: string
+  type: QuestionType
+  explanation: string
+  options: { letter: string }[]
+}
+
+const shuffleFor = (runId: string, question: ShufflableQuestion) =>
+  optionShuffle(
+    runId,
+    question.id,
+    question.options.map((option) => option.letter),
+    question.type !== 'FILL_IN' && canShuffleOptions(question.explanation)
+  )
 
 export const startRun = async (input: StartRunInput) => {
   const candidates = await prisma.question.findMany({
@@ -45,22 +66,42 @@ export const startRun = async (input: StartRunInput) => {
   })
 }
 
-export const startOrResumeRun = async (
-  input: StartRunInput
-): Promise<{ id: string }> => {
-  const resumable = await prisma.drillRun.findFirst({
-    where: {
-      scopeKind: input.scopeKind,
-      scopeValue: input.scopeValue,
-      certification: { slug: input.certSlug },
-      finishedAt: null,
-      attempts: { some: {} }
-    },
-    orderBy: [{ attempts: { _count: 'desc' } }, { startedAt: 'desc' }],
-    select: { id: true }
-  })
+// What the drill setup screen offers: how many questions the scope holds, and
+// an unfinished run of the same scope that can be picked up instead.
+export const getDrillSetup = async (
+  input: Pick<StartRunInput, 'scopeKind' | 'scopeValue' | 'certSlug'>
+) => {
+  const [available, open] = await Promise.all([
+    prisma.question.count({ where: buildScopeWhere(input) }),
+    prisma.drillRun.findFirst({
+      where: {
+        scopeKind: input.scopeKind,
+        scopeValue: input.scopeValue,
+        certification: { slug: input.certSlug },
+        finishedAt: null,
+        attempts: { some: {} }
+      },
+      orderBy: { startedAt: 'desc' },
+      select: {
+        id: true,
+        startedAt: true,
+        questionIds: true,
+        _count: { select: { attempts: true } }
+      }
+    })
+  ])
 
-  return resumable ?? startRun(input)
+  const resumable =
+    open && open._count.attempts < open.questionIds.length
+      ? {
+          id: open.id,
+          startedAt: open.startedAt,
+          answered: open._count.attempts,
+          total: open.questionIds.length
+        }
+      : null
+
+  return { available, resumable }
 }
 
 export const getRun = async (id: string) => {
@@ -70,7 +111,7 @@ export const getRun = async (id: string) => {
   })
   if (!run) throw new AppError('NOT_FOUND', 'Run not found')
 
-  const [questions, answered] = await Promise.all([
+  const [questions, attempts] = await Promise.all([
     prisma.question.findMany({
       where: { id: { in: run.questionIds } },
       select: {
@@ -80,6 +121,9 @@ export const getRun = async (id: string) => {
         topic: true,
         prompt: true,
         type: true,
+        correctLetters: true,
+        answerDisplay: true,
+        explanation: true,
         options: {
           select: { letter: true, text: true },
           orderBy: { letter: 'asc' }
@@ -91,15 +135,44 @@ export const getRun = async (id: string) => {
     }),
     prisma.attempt.findMany({
       where: { runId: id },
-      select: { questionId: true }
+      select: {
+        questionId: true,
+        isCorrect: true,
+        selfGraded: true,
+        response: true
+      }
     })
   ])
+
+  const attemptByQuestionId = new Map(
+    attempts.map((attempt) => [attempt.questionId, attempt])
+  )
 
   const { questionIds, ...header } = run
   return {
     run: header,
-    questions: orderByIds(questionIds, questions),
-    answeredQuestionIds: answered.map((attempt) => attempt.questionId)
+    questions: orderByIds(questionIds, questions).map(
+      ({ correctLetters, answerDisplay, explanation, ...question }) => {
+        const order = shuffleFor(id, { ...question, explanation })
+        const attempt = attemptByQuestionId.get(question.id)
+        return {
+          ...question,
+          options: order.arrange(question.options),
+          earlierAnswer: attempt
+            ? restoreAnswer(
+                question.type,
+                attempt,
+                {
+                  correctLetters: order.toDisplay(correctLetters),
+                  answerDisplay,
+                  explanation
+                },
+                order.toDisplay
+              )
+            : null
+        }
+      }
+    )
   }
 }
 
@@ -184,19 +257,27 @@ export const submitAnswer = async ({
   const question = await prisma.question.findUnique({
     where: { id: questionId },
     select: {
+      id: true,
       type: true,
       correctLetters: true,
       acceptedAnswers: true,
       answerDisplay: true,
-      explanation: true
+      explanation: true,
+      options: { select: { letter: true } }
     }
   })
   if (!question) throw new AppError('NOT_FOUND', 'Question not found')
 
-  const verdict: Verdict = grade(question, response)
+  // The learner answers in this run's shuffled letters; grade and store the bank's.
+  const order = shuffleFor(runId, question)
+  const bankResponse = Array.isArray(response)
+    ? order.toOriginal(response)
+    : response
+
+  const verdict: Verdict = grade(question, bankResponse)
   const reveal = {
     verdict,
-    correctLetters: question.correctLetters,
+    correctLetters: order.toDisplay(question.correctLetters),
     answerDisplay: question.answerDisplay,
     explanation: question.explanation
   }
@@ -207,7 +288,7 @@ export const submitAnswer = async ({
     runId,
     questionId,
     isCorrect: verdict === 'matched',
-    response: toResponseText(response),
+    response: toResponseText(bankResponse),
     selfGraded: false
   })
 
@@ -217,7 +298,8 @@ export const submitAnswer = async ({
 export const selfGrade = async ({
   runId,
   questionId,
-  hadIt
+  hadIt,
+  response
 }: SelfGradeInput & { runId: string }) => {
   await requireRunQuestion(runId, questionId)
 
@@ -237,7 +319,7 @@ export const selfGrade = async ({
     runId,
     questionId,
     isCorrect: hadIt,
-    response: null,
+    response: response ?? null,
     selfGraded: true
   })
 
@@ -365,10 +447,20 @@ export const getRunSummary = async ({
       questionIds,
       attempts satisfies AttemptOutcome[]
     ),
-    misses: orderByIds(questionIds, missedQuestions).map((question) => ({
-      ...question,
-      response: responseByQuestionId.get(question.id) ?? null
-    })),
+    misses: orderByIds(questionIds, missedQuestions).map((question) => {
+      // Show letters as this run showed them, not the bank's.
+      const order = shuffleFor(runId, question)
+      const response = responseByQuestionId.get(question.id) ?? null
+      return {
+        ...question,
+        options: order.arrange(question.options),
+        correctLetters: order.toDisplay(question.correctLetters),
+        response:
+          response !== null && question.type !== 'FILL_IN'
+            ? order.toDisplay(response.split(',')).join(',')
+            : response
+      }
+    }),
     skipped: orderByIds(questionIds, skippedQuestions).map((question) => ({
       ...question,
       position: questionIds.indexOf(question.id) + 1
@@ -376,7 +468,9 @@ export const getRunSummary = async ({
   }
 }
 
-export const retryRun = async (id: string) => {
+// A retry reshuffles the source run's questions; `missed` keeps only the ones
+// answered wrong in it.
+export const retryRun = async (id: string, only: 'all' | 'missed') => {
   const source = await prisma.drillRun.findUnique({
     where: { id },
     select: {
@@ -388,7 +482,27 @@ export const retryRun = async (id: string) => {
   })
   if (!source) throw new AppError('NOT_FOUND', 'Run not found')
 
-  return prisma.drillRun.create({ data: source, select: { id: true } })
+  const missed =
+    only === 'missed'
+      ? new Set(
+          (
+            await prisma.attempt.findMany({
+              where: { runId: id, isCorrect: false },
+              select: { questionId: true }
+            })
+          ).map((attempt) => attempt.questionId)
+        )
+      : null
+  const questionIds = missed
+    ? source.questionIds.filter((questionId) => missed.has(questionId))
+    : source.questionIds
+  if (questionIds.length === 0)
+    throw new AppError('BAD_REQUEST', 'This run has no missed questions')
+
+  return prisma.drillRun.create({
+    data: { ...source, questionIds: shuffle(questionIds) },
+    select: { id: true }
+  })
 }
 
 // Answers and mastery outlive the run: Attempt.runId is SetNull on delete.
