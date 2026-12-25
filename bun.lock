@@ -24,7 +24,7 @@
         "@prisma/adapter-neon": "^7.10.1",
         "@prisma/client": "^7.10.1",
         "@t3-oss/env-core": "^0.13.11",
-        "@vercel/oidc-aws-credentials-provider": "^4.0.1",
+        "@vercel/oidc-aws-credentials-provider": "^4.0.7",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "ky": "^2.3.0",
@@ -542,13 +542,13 @@
 
     "@typescript/typescript-win32-x64": ["@typescript/typescript-win32-x64@7.1.2", "", { "os": "win32", "cpu": "x64" }, "sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ=="],
 
-    "@vercel/cli-config": ["@vercel/cli-config@0.5.1", "", { "dependencies": { "xdg-app-paths": "5.1.0", "zod": "^4.6.6" } }, "sha512-vysmbQNNeR01xcp9DMZlKJusTHAQ7H6nwTKgOgIy5u6Q8gmjkRa/cW16wYOCABnMCqtgv1p8no9bDFUphsr6hA=="],
+    "@vercel/cli-config": ["@vercel/cli-config@0.6.3", "", { "dependencies": { "xdg-app-paths": "5.1.0", "zod": "^4.6.6" } }, "sha512-dnXAmYu1qQwAorYnPvD/8A1RwAabbwBlbd1PZv/xwuc/NG1k95DecHoQG/3VT0IMiPNuD00Y0IafNwPUGzWw7w=="],
 
-    "@vercel/cli-exec": ["@vercel/cli-exec@2.0.0", "", { "dependencies": { "execa": "5.1.1" } }, "sha512-qB5O22IFMCOV5AC783P0SSIzn6+MNM8WJYkxDZP8TkAtn/sH03aJovyhRHMPk578kD8A/3RTJmCG4iSyB3JrPg=="],
+    "@vercel/cli-exec": ["@vercel/cli-exec@2.0.4", "", { "dependencies": { "execa": "5.1.1" } }, "sha512-Fxduw9HQo3egHqXGwLKhHLFJDFpAyAqaCRVMo8X5iCqgeMvX6YUYVhXz9pelvGlnFi/izO0x8Bh8NyvBt3/qDw=="],
 
-    "@vercel/oidc": ["@vercel/oidc@6.0.1", "", { "dependencies": { "@vercel/cli-config": "0.5.1", "@vercel/cli-exec": "2.0.0" } }, "sha512-bpbK4/FEWrSi7FSBm0xHmthuh8ViVvstzdN2qTVC7gWHP4B+OgSeYPZ1aW9CdP2Iq2ybCIeYvmVbia6l0Lv3QA=="],
+    "@vercel/oidc": ["@vercel/oidc@6.0.7", "", { "dependencies": { "@vercel/cli-config": "0.6.3", "@vercel/cli-exec": "2.0.4" } }, "sha512-PqpMfte/FAuhwsRyXIrhl/kGip2cYNqnBF9FjyxN3ixs5D03vwKMXIenOsRxvY+QtNC1/hyA3honabkqwAmujg=="],
 
-    "@vercel/oidc-aws-credentials-provider": ["@vercel/oidc-aws-credentials-provider@4.0.1", "", { "dependencies": { "@aws-sdk/credential-provider-web-identity": "^3.609.0", "@vercel/oidc": "6.0.1" } }, "sha512-/IlfkRoE2ij3Uvvrl97GEDTtkwJs2qxUDgq9PppFvgYeC2X7+UPkDKKcfH0r4cCoYks/rBdUPzY40SadRNjZbQ=="],
+    "@vercel/oidc-aws-credentials-provider": ["@vercel/oidc-aws-credentials-provider@4.0.7", "", { "dependencies": { "@aws-sdk/credential-provider-web-identity": "^3.609.0", "@vercel/oidc": "6.0.7" } }, "sha512-SO0b5tVv6LNFzSp0AC0T2GdGzH5aq7jM3pwIMqp9+EldQ0r3/HpI7h386GMKLSnTL8wCCzy+bnTgqtSg02ryCw=="],
 
     "@visx/curve": ["@visx/curve@4.0.1-alpha.0", "", { "dependencies": { "@visx/vendor": "4.0.0-alpha.0" } }, "sha512-jRu61Uz274pV1zyioXmboyrLutYbnKsgjj4njSGCnhdXj5GkZvZbg+ThDb6oOzoAnJOBRLz4rzPlWvNJOzuVMg=="],
 
